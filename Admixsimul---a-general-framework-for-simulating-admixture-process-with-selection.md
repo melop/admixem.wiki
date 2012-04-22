@@ -195,7 +195,7 @@ Currently two prefixes are supported by admixsimul in the macro variables.
 
 `My_ ` prefix refers to the focal individual while `Courter_ ` refers to the phenotype of the courting individual. For example, to specify sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the `My_ ` prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, `My_Swordlen` is equivalent to `Swordlen`.
 
-If you want selection to act on only one sex, use this: if (Sex, formula for male, formula for female). Remember that Sex is the phenotype that evaluates to 0 (==false) when it is female.
+If you want selection to act on only one sex, use this: `if (Sex, [formula for male], [formula for female])`. Remember that Sex is the phenotype that evaluates to 0 (==false) when it is female.
 
 ### Output
 **Gen[Number of Generation]_genes.txt**
