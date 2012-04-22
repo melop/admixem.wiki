@@ -1,4 +1,4 @@
-# Admixsimul Manual
+# Home
 
 This program performs individual-based simulation of admixture of two populations in a hybrid zone. 
 
