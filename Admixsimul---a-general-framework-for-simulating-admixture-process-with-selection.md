@@ -23,10 +23,10 @@ Copy admixsimul.exe (on windows) or admixsimul (on Linux), export_genotype.php a
 
 Execute admixsimul.exe, choose option 1 - Generate markers. 
 The program will ask for the following information:
-1. Random Seed (0,1). remember this number to repeat the marker generation process.
-1. Chromosome configuration including sizes in base-pairs and position of the centromere. The position of the centromere can be set to an arbitrary value (within the size range of the chromosome of course) if you want to use uniformly distributed recombination fractions. 
-1. Provide the total number of markers as well as parameters of the allelic frequencies in the ancestral populations. To simulate completely ancestral informative markers, set the average frequency to 1 and standard deviation to 0 so that the markers are fixed in the two parental pops.
-1. Output file name. 
+* Random Seed (0,1). remember this number to repeat the marker generation process.
+* Chromosome configuration including sizes in base-pairs and position of the centromere. The position of the centromere can be set to an arbitrary value (within the size range of the chromosome of course) if you want to use uniformly distributed recombination fractions. 
+* Provide the total number of markers as well as parameters of the allelic frequencies in the ancestral populations. To simulate completely ancestral informative markers, set the average frequency to 1 and standard deviation to 0 so that the markers are fixed in the two parental pops.
+* Output file name. 
 
 The program will then save the marker setup to the specified file, and then it will ask if you want to create recombination fractions. Say "y" and provide the following information:
 
