@@ -152,21 +152,32 @@ This tab-delimited file gives the genomic positions and other information about 
 
 These columns are needed:
 
-**name	**- should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the next two columns.
+**name	** - should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the next two columns.
+
 **Chromosome**	- Chromosome number
-**position	**- position of gene, in bp
+
+**position** - position of gene, in bp
+
 **Dominant Allele**	- Label of the "dominant" allele, only one character allowed. 
+
 **Dominant Allele Value**	- the allele's "value" for calculating phenotypes
+
 **Recessive Allele**	- Label of the "recessive" allele, only one character allowed
+
 **Recessive Allele Value**	- the allele's "value" for calculating phenotypes
+
 **Mode	**- Hemizygous: the genome can never homozygous for the "dominant" allele. Dominant - the locus will take on the value of the dominant allele. Additive - the locus will take on the summation of the values of the alleles.
+
 **Dominant Freq Pop1**	- the frequency of the "dominant" allele in pop1
+
 **Dominant Freq Pop2**	- the frequency of the "dominant" allele in pop2
 
 The phenotype file allows you to specify complex mathematically rules coding for phenotypes:
 Two columns are needed: 
-**Phenotype	**- name of phenotype. Remember, you should specify "Sex" so that the program can proceed.
-**Formula		**- specify the formula for the phenotype. You can use common mathematical operations such as + - * / () pow() as well as functions such as sin() cos() exp() sqrt() etc. DO NOT use ^ for power operation, instead, use the pow() function. Formula interpretation is done by a mathematical parser written by Nick Gammon https://github.com/nickgammon/parser.  
+
+**Phenotype** - name of phenotype. Remember, you should specify "Sex" so that the program can proceed.
+
+**Formula**  - specify the formula for the phenotype. You can use common mathematical operations such as + - * / () pow() as well as functions such as sin() cos() exp() sqrt() etc. DO NOT use ^ for power operation, instead, use the pow() function. Formula interpretation is done by a mathematical parser written by Nick Gammon https://github.com/nickgammon/parser.  
 Macros are special variables whose values are filled by admixsimul during runtime. In the phenotype file, macros can be used to refer to genes. For example, chr6_10000000 refers to the so-named gene in the gene file. The value of chr6_10000000 will be calculated during run-time depending on the gene settings as well as the genotypes of the individual. 
 
 ### Natural selection file and Sexual selection file
@@ -175,9 +186,16 @@ Selection (currently frequency-independent) can be specified in these two files.
 Three columns are required in this tab-delimited text file:
 
 **Population **- the population to apply this selection rule to, use the population names you specified in the main configuration to refer to a population. Again, this is case-sensitive
-Generation - Specify when to apply this rule. Use -1 to apply this to all generations. If you specify a positive integer other than 1, then this rule will override all global rules (-1 rules) in that generation.
-Formula - Similar to phenotype file, you can use any mathematical operations. The operation must return a survival (or acceptance for sexual selection) probability between [0, 1]. An easy way to do this is through a Gaussian function, such as `exp( - pow( Swordlen- 6 , 2)/(2 * pow(1.5,2)))`. This will select the phenotype named "Swordlen" at an optimal value of 6 with the strength of 1.5.  Currently two prefixes are supported by admixsimul in the macro variables. "My_" prefix refers to the focal individual while "Courter_" refers to the phenotype of the courting individual. For example, to specify sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the "My_" prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, "My_Swordlen" is equivalent to "Swordlen".
 
+**Generation **- Specify when to apply this rule. Use -1 to apply this to all generations. If you specify a positive integer other than 1, then this rule will override all global rules (-1 rules) in that generation.
+
+**Formula ** - Similar to how to specify formulae in the phenotype file, you can use any supported mathematical operations. The operation must return a survival (or acceptance for sexual selection) probability between [0, 1]. An easy way to do this is through a Gaussian function, such as `exp( - pow( Swordlen- 6 , 2)/(2 * pow(1.5,2)))`. This will select the phenotype named "Swordlen" at an optimal value of 6 with the strength of 1.5.  
+
+Currently two prefixes are supported by admixsimul in the macro variables. 
+
+"My_" prefix refers to the focal individual while "Courter_" refers to the phenotype of the courting individual. For example, to specify sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the "My_" prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, "My_Swordlen" is equivalent to "Swordlen".
+
+If you want selection to act on only one sex, use this: if (Sex, formula for male, formula for female). Remember that Sex is the phenotype that evaluates to 0 (==false) when it is female.
 
 ### Output
 **Gen[Number of Generation]_genes.txt**
