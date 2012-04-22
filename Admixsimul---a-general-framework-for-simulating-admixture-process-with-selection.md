@@ -1,4 +1,6 @@
-# Home
+# Admixsimul Manual
+
+by Rongfeng (Ray) Cui. http://swordtail.tamu.edu/en/cui.php
 
 This program performs individual-based simulation of admixture of two populations in a hybrid zone. 
 
