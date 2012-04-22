@@ -33,6 +33,7 @@ The program will then save the marker setup to the specified file, and then it w
 Total expected recombination events per meiosis. If you want on average 1 recombination per arm, set this to 4n. This will be distributed over the genome depending on size of arms.
 
 Distribution of recombination fraction. 
+
 1 - Uniform
 The recombination is uniformly distributed regardless of the break point's position relative to the centromere.
 
