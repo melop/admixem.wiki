@@ -185,11 +185,11 @@ Selection (currently frequency-independent) can be specified in these two files.
 
 Three columns are required in this tab-delimited text file:
 
-**Population **- the population to apply this selection rule to, use the population names you specified in the main configuration to refer to a population. Again, this is case-sensitive
+**Population** - the population to apply this selection rule to, use the population names you specified in the main configuration to refer to a population. Again, this is case-sensitive
 
-**Generation **- Specify when to apply this rule. Use -1 to apply this to all generations. If you specify a positive integer other than 1, then this rule will override all global rules (-1 rules) in that generation.
+**Generation** - Specify when to apply this rule. Use -1 to apply this to all generations. If you specify a positive integer other than 1, then this rule will override all global rules (-1 rules) in that generation.
 
-**Formula ** - Similar to how to specify formulae in the phenotype file, you can use any supported mathematical operations. The operation must return a survival (or acceptance for sexual selection) probability between [0, 1]. An easy way to do this is through a Gaussian function, such as `exp( - pow( Swordlen- 6 , 2)/(2 * pow(1.5,2)))`. This will select the phenotype named "Swordlen" at an optimal value of 6 with the strength of 1.5.  
+**Formula** - Similar to how to specify formulae in the phenotype file, you can use any supported mathematical operations. The operation must return a survival (or acceptance for sexual selection) probability between [0, 1]. An easy way to do this is through a Gaussian function, such as `exp( - pow( Swordlen- 6 , 2)/(2 * pow(1.5,2)))`. This will select the phenotype named "Swordlen" at an optimal value of 6 with the strength of 1.5.  
 
 Currently two prefixes are supported by admixsimul in the macro variables. 
 
