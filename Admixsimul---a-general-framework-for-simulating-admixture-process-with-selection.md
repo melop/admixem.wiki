@@ -177,7 +177,7 @@ Two columns are needed:
 
 **Phenotype** - name of phenotype. Remember, you should specify "Sex" so that the program can proceed.
 
-**Formula**  - specify the formula for the phenotype. You can use common mathematical operations such as + - * / () pow() as well as functions such as sin() cos() exp() sqrt() etc. DO NOT use ^ for power operation, instead, use the pow() function. Formula interpretation is done by a mathematical parser written by Nick Gammon https://github.com/nickgammon/parser.  
+**Formula**  - specify the formula for the phenotype. You can use common mathematical operations such as `+ - * / () pow()` as well as functions such as `sin() cos() exp() sqrt()` etc. **DO NOT** use ` ^ ` for power operation, instead, use the `pow()` function. Formula interpretation is done by a mathematical parser written by Nick Gammon https://github.com/nickgammon/parser.  
 Macros are special variables whose values are filled by admixsimul during runtime. In the phenotype file, macros can be used to refer to genes. For example, chr6_10000000 refers to the so-named gene in the gene file. The value of chr6_10000000 will be calculated during run-time depending on the gene settings as well as the genotypes of the individual. 
 
 ### Natural selection file and Sexual selection file
@@ -193,7 +193,7 @@ Three columns are required in this tab-delimited text file:
 
 Currently two prefixes are supported by admixsimul in the macro variables. 
 
-"My_ " prefix refers to the focal individual while "Courter_" refers to the phenotype of the courting individual. For example, to specify sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the "My_ " prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, "My_Swordlen" is equivalent to "Swordlen".
+`My_ ` prefix refers to the focal individual while `Courter_ ` refers to the phenotype of the courting individual. For example, to specify sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the `My_ ` prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, `My_Swordlen` is equivalent to `Swordlen`.
 
 If you want selection to act on only one sex, use this: if (Sex, formula for male, formula for female). Remember that Sex is the phenotype that evaluates to 0 (==false) when it is female.
 
