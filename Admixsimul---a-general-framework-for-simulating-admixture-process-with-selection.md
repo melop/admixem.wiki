@@ -221,5 +221,8 @@ This file has the same format as the gene output. The two alleles are represente
 **Gen[Number of Generation]_phenotypes.txt**
 This file contains the same initial columns as the above two files and a header. Phenotypic values are listed for each individual. 
 
+**Gen[Number of Generation]_phenostats.txt**
+This file contains the mean and standard deviations for each phenotype in each population. These are listed in the order of Pop, Males and Females. 
+
 **Exporting to admixmap**
 You can use the program's option 2 to export a simulated dataset to admixmap. Make sure that php is correctly installed and php.exe is in your $PATH variable. The program doesn't do subsampling yet so you will need to put -1 -1 -1 when it asks for sample size. 
