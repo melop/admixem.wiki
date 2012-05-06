@@ -181,7 +181,7 @@ Two columns are needed:
 Macros are special variables whose values are filled by admixsimul during runtime. In the phenotype file, macros can be used to refer to genes. For example, chr6_10000000 refers to the so-named gene in the gene file. The value of chr6_10000000 will be calculated during run-time depending on the gene settings as well as the genotypes of the individual. 
 
 ### Natural selection file and Sexual selection file
-Selection (currently frequency-independent) can be specified in these two files. They have the same formats and thus will be covered together.
+Selection (frequency-independent and frequency-dependent) can be specified in these two files. They have the same formats and thus will be covered together.
 
 Three columns are required in this tab-delimited text file:
 
@@ -191,9 +191,21 @@ Three columns are required in this tab-delimited text file:
 
 **Formula** - Similar to how to specify formulae in the phenotype file, you can use any supported mathematical operations. The operation must return a survival (or acceptance for sexual selection) probability between [0, 1]. An easy way to do this is through a Gaussian function, such as `exp( - pow( Swordlen- 6 , 2)/(2 * pow(1.5,2)))`. This will select the phenotype named "Swordlen" at an optimal value of 6 with the strength of 1.5.  
 
-Currently two prefixes are supported by admixsimul in the macro variables. 
+The following prefixes are supported by admixsimul in the macro variables. 
 
-`My_ ` prefix refers to the focal individual while `Courter_ ` refers to the phenotype of the courting individual. For example, to specify sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the `My_ ` prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, `My_Swordlen` is equivalent to `Swordlen`.
+`My_ ` prefix refers to the focal individual.
+
+`Courter_ ` refers to the phenotype of the courting individual. 
+
+`PopCourter_Avg_` and  `PopCourter_Std_` refers to the population mean and standard deviation of a certain phenotype of all courters (males).
+
+`PopChooser_Avg_` and  `PopChooser_Std_` refers to the population mean and standard deviation of a certain phenotype of all choosers(females).
+
+`Pop_Avg_` and  `Pop_Std_` refers to the population mean and standard deviation of a certain phenotype of all individuals.
+
+`Dad_` and `Mom_` refer to the phenotype of one's father/mother. These two macros are only available in the sexual selection file.
+
+For example, to specify frequency-independent sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the `My_ ` prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, `My_Swordlen` is equivalent to `Swordlen`.
 
 If you want selection to act on only one sex, use this: `if (Sex, [formula for male], [formula for female])`. Remember that Sex is the phenotype that evaluates to 0 (==false) when it is female.
 
