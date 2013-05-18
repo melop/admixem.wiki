@@ -72,6 +72,8 @@ See this example:
 
 > GeneFile		=	K:\apps\admixsimul\test\genes2.txt	#Gene file, which specifies genetic loci underlying phenotypes
 
+> GeneMutationFile	=	genes_mutation.txt	#Define mutational rates and models
+
 > PhenotypeFile	=	K:\apps\admixsimul\test\phenotypes2.txt			#Phenotype File, which specifies formulae from which phenotypes are calculated 
 
 > OutputFolder	=	K:\apps\admixsimul\test\epistasis\2\		#where should the program spit files into
@@ -84,7 +86,9 @@ See this example:
 
 > pop2_ancestry_label =	b						#only one character is allowed
 
-> hybrid_name		=	hybridzone				#name of hybrid pop
+> hybrid_name		=	hybridzone				#name of hybrid pop 0
+
+> hybrid1_name		=	hybridzone1				#name of hybrid pop 1
 
 > pop1_init_size	=	200						#how many individuals to create in the initial parental pop 1
 
@@ -94,7 +98,9 @@ See this example:
 
 > pop2_size_limit	=	200					#Pop Size Limit
 
-> hybrid_size_limit =	2000					#Pop Size Limit	
+> hybrid_size_limit =	2000					#Hybrid Pop 0 Size Limit	
+
+> hybrid1_size_limit =	2000					#Hybrid Pop 1 Size Limit
 
 > pop1_male_ratio		= 0.5					#Sex ratio of pop1, see below
 
@@ -102,17 +108,11 @@ See this example:
 
 > gen1_pop1_to_hybrid	=	5				#In generation 0 , the hybrid pop is empty. So you need to let animals come into the hybrid zone to breed
 
-> gen1_pop2_to_hybrid	=	5
+> gen1_pop2_to_hybrid1	=	5				#You can specify gene flow between any two pops by following this format: gen1_outofpop_to_intopop
 
-> gen1_hybrid_to_pop1	=	0				#unused.
+> migration_only_first_gen	=	no			#gene flow only happen before generation 1? if no, the following parameters of gene flow will be used for later generations
 
-> gen1_hybrid_to_pop2	=	1				#unused.
-
-> gen1_pop1_to_pop2	=	0				#unused.
-
-> migration_only_first_gen	=	yes			#gene flow only happen before generation 1? if no, the following parameters of gene flow will be used for later generations
-
-> pop1_to_hybrid	=	100					#number of individuals from pop1 to hybrid zone in each gen.
+> pop1_to_hybrid	=	100					#number of individuals from pop1 to hybrid zone in each gen. If you omit any pairs of pops, it will be default as 0
 
 > pop2_to_hybrid	=	0
 
@@ -172,6 +172,29 @@ These columns are needed:
 
 **Dominant Freq Pop2**	- the frequency of the "dominant" allele in pop2
 
+### The gene mutation file:
+This tab-delimited file gives the genomic positions and other information about the genetic loci you want to model. 
+
+**IMPORTANT: the first three columns of this file need to exactly match the gene file. The genes also need to be listed in exactly the same order. Failure to do so will result in undefined behavior of the program. **
+
+These columns are needed:
+
+**name	** - should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the next two columns.
+
+**Chromosome**	- Chromosome number
+
+**position** - position of gene, in bp
+
+**Mutation Prob**	- The probability for this locus to mutate on one haplotype per meiosis. 
+
+**Lower**	- Lowerbound of the genic value of an allele at this locus
+
+**Upper**	- Upperbound of the genic value of an allele at this locus
+
+**Formula**	- the new genic value of the allele will be evaluated by this formula. Use rand([upper]) function to generate a random number from 0~[upper], and then you can rescale this to the value you want. The variable CurrVal holds the current genic value. For example, CurrVal+(rand(200)/100-1)*3 will plus or minus a random number between [-3, 3] to the current genic value.
+
+
+### Phenotype file
 The phenotype file allows you to specify complex mathematically rules coding for phenotypes:
 Two columns are needed: 
 
@@ -179,6 +202,10 @@ Two columns are needed:
 
 **Formula**  - specify the formula for the phenotype. You can use common mathematical operations such as `+ - * / () pow()` as well as functions such as `sin() cos() exp() sqrt()` etc. **DO NOT** use ` ^ ` for power operation, instead, use the `pow()` function. Formula interpretation is done by a mathematical parser written by Nick Gammon https://github.com/nickgammon/parser.  
 Macros are special variables whose values are filled by admixsimul during runtime. In the phenotype file, macros can be used to refer to genes. For example, chr6_10000000 refers to the so-named gene in the gene file. The value of chr6_10000000 will be calculated during run-time depending on the gene settings as well as the genotypes of the individual. 
+
+
+
+
 
 ### Natural selection file and Sexual selection file
 Selection (frequency-independent and frequency-dependent) can be specified in these two files. They have the same formats and thus will be covered together.
