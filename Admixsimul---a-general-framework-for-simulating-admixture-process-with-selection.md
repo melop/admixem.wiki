@@ -230,6 +230,12 @@ The following prefixes are supported by admixsimul in the macro variables.
 
 `Pop_Avg_` and  `Pop_Std_` refers to the population mean and standard deviation of a certain phenotype of all individuals.
 
+Similar to the above two prefixes, you can also refer to the phenotypic average or standard deviations of the previous generations. Complexities arise from migration, therefore two types of previous populations are distinguished: "CurrPop" and "PrevPop". CurrPop refers to the current population the individual is in, PrevPop is the original population the individual was from if it was a new migrant. If an individual did not migrate, CurrPop is equal to PrevPop. The following 12 macros are available in the sexual selection file, and their meanings are the same as the above 6.
+
+`PrevGenCurrPop_Avg_`, `PrevGenCurrPop_Std_`; `PrevGenCurrPopCourter_Avg_`, `PrevGenCurrPopCourter_Std_`;`PrevGenCurrPopChooser_Avg_`, `PrevGenCurrPopChooser_Std_`;  
+
+`PrevGenPrevPop_Avg_`, `PrevGenPrevPop_Std_`; `PrevGenPrevPopCourter_Avg_`, `PrevGenPrevPopCourter_Std_`;`PrevGenPrevPopChooser_Avg_`, `PrevGenPrevPopChooser_Std_`; 
+
 `Dad_` and `Mom_` refer to the phenotype of one's father/mother. These two macros are only available in the sexual selection file.
 
 For example, to specify frequency-independent sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the `My_ ` prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, `My_Swordlen` is equivalent to `Swordlen`.
