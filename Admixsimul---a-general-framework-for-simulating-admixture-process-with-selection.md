@@ -61,7 +61,7 @@ Variable names are **case-sensitive**.
 See this example:
 
 
-> RandomSeed		=	0.33	#Specify the same random seed to repeat the simulation.
+> RandomSeed		=	0.33	#Specify the same random seed to repeat the simulation. If OpenMP is enabled the exact results will not be repeatable regardless of this setting.
 
 > MarkerFile		=	K:\apps\admixsimul\test\simul3_markers.txt		#Marker File Containing marker info generated using option 1. Put spaces around = sign!
 
