@@ -17,6 +17,9 @@ This program was developed in Visual C++ Express 10.0 with Linux compatibility i
 # Installation:
 Copy admixsimul.exe (on windows) or admixsimul (on Linux), export_genotype.php and export_phenotype.php to the same folder. Add the folder to the $PATH environment variable.
 
+#OpenMP Support
+Use `make -f makefileOPENMP` to enable OpenMP support on a multicore machine. **Note that exact output will no longer be repeatable** due to randomness in the execution (although the qualitative outcome of the simulation should remain the same), so if you use a OpenMP version to run the simulation, you must keep all raw output files.
+
 # Usage:
 
 ## Marker generation:
