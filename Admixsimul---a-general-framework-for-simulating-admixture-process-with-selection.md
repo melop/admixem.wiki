@@ -10,6 +10,7 @@ This program was developed in Visual C++ Express 10.0 with Linux compatibility i
 # Compilation
 ##  Win64
   There is generally no point of compiling this on a 32 bit platform if you hope to simulate a realistic number of individuals and marker loci due to the 2GB RAM limit. The project is created in Visual Studio C++ Express 2010. To enable 64bit compilation, you have to first install WinSDK and go through some fairly annoying steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. 
+  Do not allow expansion of inline function in the compiler!!!
 
 ##  Linux (Ubuntu, probably on other distros too) and MacOS X
   Simply cd to the source directory and type make. If successful, the binary executable can be found in the ./bin folder.
