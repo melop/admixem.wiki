@@ -2,24 +2,24 @@
 
 by Rongfeng (Ray) Cui. http://swordtail.tamu.edu/en/cui.php
 
-This program performs individual-based simulation of admixture of two populations in a hybrid zone. 
+This program performs individual-based simulation of admixture of two populations in one or more hybrid zones. Since it also implements mutation, you can also use it as a general simulator for trait evolution.
 
 # System requirements
-This program was developed in Visual C++ Express 10.0 with Linux compatibility in mind and can only be compiled against Win32, Win64 or Linux64 (tested on Ubuntu 11.10) platforms. To export results to admixmap, installation of the latest version of Php 5 is required.
+This program was developed in Visual C++ Express 10.0 mainly focused on Linux compatibility. The source code can be compiled against Win32, Win64 or Linux64 (tested on CentOS and Ubuntu) platforms. To export results to admixmap, installation of the latest version of Php 5 is required.
 
 # Compilation
 ##  Win64
-  There is generally no point of compiling this on a 32 bit platform if you hope to simulate a realistic number of individuals and marker loci due to the 2GB RAM limit. The project is created in Visual Studio C++ Express 2010. To enable 64bit compilation, you have to first install WinSDK and go through some fairly annoying steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. 
-  Do not allow expansion of inline function in the compiler!!!
+  There is generally no point of compiling this on a 32 bit platform if you hope to simulate a realistic number of individuals and marker loci due to the 2GB RAM limit. The project is created in Visual Studio C++ Express 2012. To enable 64bit compilation, you have to first install WinSDK and go through some fairly complex steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. 
+  If you're compiling under windows, turn off "expansion of inline function" in the compiler optimization option, otherwise the program will generate non-sense results. Support for windows has not been extensively tested.
 
-##  Linux (Ubuntu, probably on other distros too) and MacOS X
-  Simply cd to the source directory and type make. If successful, the binary executable can be found in the ./bin folder.
+##  Linux (Ubuntu, CentOS) and MacOS X
+  Simply cd to the source directory and type make -f makefileOPENMP. If successful, the binary executable can be found in the ./bin folder. If the bin folder is missing, please mkdir bin prior to making. The serial version, which can be compiled with typing "make", is no longer extensively tested and should not be used in production. 
 
 # Installation:
 Copy admixsimul.exe (on windows) or admixsimul (on Linux), export_genotype.php and export_phenotype.php to the same folder. Add the folder to the $PATH environment variable.
 
 #OpenMP Support
-Use `make -f makefileOPENMP` to enable OpenMP support on a multicore machine. **Note that exact output will no longer be repeatable** due to randomness in the execution (although the qualitative outcome of the simulation should remain the same), so if you use a OpenMP version to run the simulation, you must keep all raw output files.
+Use `make -f makefileOPENMP` to enable OpenMP support on a multicore machine. **Note that exact output will no longer be repeatable** due to randomness in the execution (although the qualitative outcome of the simulation should remain the same), so if you use a OpenMP version to run the simulation, you must keep all raw output files. The OpenMP version is the recommended version for production.
 
 # Usage:
 
@@ -134,6 +134,7 @@ See this example:
 
 > SampleMate		=	20	#during mate choice how many males on average does each female sample?
 
+> samplegens		=	samplegens.txt	#In addition to generations sampled specified by samplefreq, also output generations specified in this file
 
 Note that sex needs to be specified in the phenotype file. The sex ratios in the configuration only acts as filters in generation 0. If your genetic and phenotypic settings for sex (say, only females are produced) cannot meet these sex ratio filters (say 0.5), then the program will not stop but try to create more individuals until it meets the filter. For a typical XY organism, specify an imaginary male determining locus in the gene file:
 
@@ -245,6 +246,16 @@ Similar to the above two prefixes, you can also refer to the phenotypic average 
 For example, to specify frequency-independent sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the `My_ ` prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, `My_Swordlen` is equivalent to `Swordlen`.
 
 If you want selection to act on only one sex, use this: `if (Sex, [formula for male], [formula for female])`. Remember that Sex is the phenotype that evaluates to 0 (==false) when it is female.
+
+###samplegens file
+
+This file lets you specify additional generations to output. This is useful if you do not want to waste disk space on intermediate generations or generations that is of no interest to you. This file can contains multiple lines, each with 1 or 2 columns. For example:
+
+>21
+>23
+>45 49
+
+This file will make the program sample generation 21, 23 and 45-49, in addition to generations specified in samplefreq parameter. Note that generations 0, 1 and 2 are always outputted. 
 
 ### Output
 **Gen[Number of Generation]_genes.txt**
