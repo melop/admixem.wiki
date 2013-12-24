@@ -41,6 +41,8 @@ Distribution of recombination fraction.
 1 - Uniform
 The recombination is uniformly distributed regardless of the break point's position relative to the centromere.
 
+** New option: if you're using uniform distribution, you can only need to provide 1 pre-defined break point/chromosome in this setting (which will be ignored later), and ask admixsimul to draw a random breakpoint on demand during run time, by setting the option `UseUniformRec	=	yes` in the configuration.**
+
 2 - Parabola
 The recombination fraction increases as a function of the distance from the parabola. This will make recombination very unlikely near the centromere and extremely frequent close to the telomere. 
 If you choose this option, provide the shape parameter for males and females.
