@@ -138,6 +138,8 @@ See this example:
 
 > samplegens		=	samplegens.txt	#In addition to generations sampled specified by samplefreq, also output generations specified in this file
 
+> kids_per_female_func    =    Poisson #This could be Poisson or blank. If poisson, the mean is the expected offspring per female given the carrying capacity. If blank, offspring number is normally distributed with the mean being the same as poisson and variance 1/4 of the mean.
+
 Note that sex needs to be specified in the phenotype file. The sex ratios in the configuration only acts as filters in generation 0. If your genetic and phenotypic settings for sex (say, only females are produced) cannot meet these sex ratio filters (say 0.5), then the program will not stop but try to create more individuals until it meets the filter. For a typical XY organism, specify an imaginary male determining locus in the gene file:
 
 > name	Chromosome	position	Dominant Allele	Dominant Allele Value	Recessive Allele	Recessive Allele Value	Mode	Dominant Freq Pop1	Dominant Freq Pop2
