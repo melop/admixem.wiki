@@ -186,9 +186,9 @@ This tab-delimited file gives the genomic positions and other information about 
 
 **IMPORTANT: the first three columns of this file need to exactly match the gene file. The genes also need to be listed in exactly the same order. Failure to do so will result in undefined behavior of the program. **
 
-These columns are needed:
+There are a long and short line format, for the SHORT format, these columns are needed:
 
-**name	** - should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the next two columns.
+**name** - should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the next two columns.
 
 **Chromosome**	- Chromosome number
 
@@ -201,6 +201,30 @@ These columns are needed:
 **Upper**	- Upperbound of the genic value of an allele at this locus
 
 **Formula**	- the new genic value of the allele will be evaluated by this formula. Use rand([upper]) function to generate a random number from 0~[upper], and then you can rescale this to the value you want. The variable CurrVal holds the current genic value. For example, CurrVal+(rand(200)/100-1)*3 will plus or minus a random number between [-3, 3] to the current genic value.
+
+For the LONG format, you can further specify what population and generation range you want the mutation to occur:
+
+**name** - Same as SHORT format.
+
+**Chromosome**	- Same as SHORT format.
+
+**position** - Same as SHORT format.
+
+**Population** - Name of the population to apply rule to. Specially !ANYPOP means apply to all pops. !ANYPOP is default for the SHORT format.
+
+**StartingGen** - apply rule starting from what generation (inclusive), -1 means apply to all generations.
+
+**EndGen** - apply rule starting until what generation (inclusive).
+
+**Mutation Prob**	- Same as SHORT format.
+
+**Lower**	- Same as SHORT format.
+
+**Upper**	- Same as SHORT format.
+
+**Formula**	- Same as SHORT format.
+
+
 
 
 ### Phenotype file
