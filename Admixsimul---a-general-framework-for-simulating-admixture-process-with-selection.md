@@ -154,6 +154,21 @@ And then specify a phenotype called "Sex" (case-sensitive) in the phenotype file
 
 The "dominant allele" of this sex-determining locus has the frequencies of 0.5 in both parental populations and takes on the value 1. The "Sex" phenotype will evaluate to 1 when the sex determining locus has a "dominant allele". If "Sex" evaluates to non-zeros, the individual will be treated as male, otherwise female. Note that you should specify the "Mode" of the sex-determining locus as Hemizygous, so that only Aa or aa genotypes are created during initialization of parental pops. Feel free to try other genetic sex-determining mechanisms. This program doesn't deal with environmental sex-determination yet.
 
+### The Marker file ###
+
+The marker file is generated automatically and has the following header:
+`HaploidChromosomeNum = 3`
+`RandomSeed = 0.3`
+`Pop1AvgAlleleFreq = 1`
+`Pop1AvgAlleleFreqStdev = 0`
+`Pop2AvgAlleleFreq = 1`
+`Pop2AvgAlleleFreqStdev = 0`
+
+In the marker file each chromosome has the following header:
+`:chr 1	len = 2.3e+07	centromere = 2.3e+07	paternaltransbias = 0.5`
+
+The last parameter "paternaltransbias" is optional and refers to the probability of transmitting the paternal chromosome into gametes. By default this is 0.5, meaning that paternal and maternal chromosomes are equally likely to be passed into gametes. When setting this to 0, only the maternal copy will be passed into gametes. This simulates the mitochondrion (REMEMBER, disable recombination for this chromosome in the recombination file). When calculating phenotypes, please only use the values of the A2 alleles if simulating mitochondrial markers. For example, chr1_100000_a2 refers to the allele inherited from Mom.
+
 ### The gene file:
 This tab-delimited file gives the genomic positions and other information about the genetic loci you want to model. 
 
