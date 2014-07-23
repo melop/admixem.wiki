@@ -1,4 +1,4 @@
-# Admixsimul Manual
+# Admixem Manual
 
 by Rongfeng (Ray) Cui. http://swordtail.tamu.edu/en/cui.php
 
@@ -16,7 +16,7 @@ This program was developed in Visual C++ Express 10.0 mainly focused on Linux co
   Simply cd to the source directory and type make -f makefileOPENMP. If successful, the binary executable can be found in the ./bin folder. If the bin folder is missing, please mkdir bin prior to making. The serial version, which can be compiled with typing "make", is no longer extensively tested and should not be used in production. 
 
 # Installation:
-Copy admixsimul.exe (on windows) or admixsimul (on Linux), export_genotype.php and export_phenotype.php to the same folder. Add the folder to the $PATH environment variable.
+Copy Admixem.exe (on windows) or Admixem (on Linux), export_genotype.php and export_phenotype.php to the same folder. Add the folder to the $PATH environment variable.
 
 #OpenMP Support
 Use `make -f makefileOPENMP` to enable OpenMP support on a multicore machine. **Note that exact output will no longer be repeatable** due to randomness in the execution (although the qualitative outcome of the simulation should remain the same), so if you use a OpenMP version to run the simulation, you must keep all raw output files. The OpenMP version is the recommended version for production.
@@ -25,7 +25,7 @@ Use `make -f makefileOPENMP` to enable OpenMP support on a multicore machine. **
 
 ## Marker generation:
 
-Execute admixsimul.exe, choose option 1 - Generate markers. 
+Execute Admixem.exe, choose option 1 - Generate markers. 
 The program will ask for the following information:
 * Random Seed (0,1). remember this number to repeat the marker generation process.
 * Chromosome configuration including sizes in base-pairs and position of the centromere. The position of the centromere can be set to an arbitrary value (within the size range of the chromosome of course) if you want to use uniformly distributed recombination fractions. 
@@ -41,7 +41,7 @@ Distribution of recombination fraction.
 1 - Uniform
 The recombination is uniformly distributed regardless of the break point's position relative to the centromere.
 
-** New RECOMMENDED option for uniform recombination rate: ** if you're using uniform distribution, you only need to provide at least 1 pre-defined break point/chromosome in this setting (which will be ignored later), and ask admixsimul to draw a random breakpoint on demand during run time, by setting the option `UseUniformRec	=	yes` in the main configuration file.
+** New RECOMMENDED option for uniform recombination rate: ** if you're using uniform distribution, you only need to provide at least 1 pre-defined break point/chromosome in this setting (which will be ignored later), and ask Admixem to draw a random breakpoint on demand during run time, by setting the option `UseUniformRec	=	yes` in the main configuration file.
 
 2 - Parabola
 The recombination fraction increases as a function of the distance from the parabola. This will make recombination very unlikely near the centromere and extremely frequent close to the telomere. 
@@ -66,23 +66,23 @@ See this example:
 
 > RandomSeed		=	0.33	#Specify the same random seed to repeat the simulation. If OpenMP is enabled the exact results will not be repeatable regardless of this setting.
 
-> MarkerFile		=	K:\apps\admixsimul\test\simul3_markers.txt		#Marker File Containing marker info generated using option 1. Put spaces around = sign!
+> MarkerFile		=	K:\apps\Admixem\test\simul3_markers.txt		#Marker File Containing marker info generated using option 1. Put spaces around = sign!
 
-> NaturalSelection	=	K:\apps\github\admixsimul\test\naturalsel_disruptive.txt		#definition of natural selection
+> NaturalSelection	=	K:\apps\github\Admixem\test\naturalsel_disruptive.txt		#definition of natural selection
 
-> SexualSelection	=	K:\apps\github\admixsimul\test\sexualsel.txt		#definition of sexual selection
+> SexualSelection	=	K:\apps\github\Admixem\test\sexualsel.txt		#definition of sexual selection
 
-> MarkerProbFile	=	K:\apps\admixsimul\test\simul3_recomb.txt	#Recombination fraction file generated using option 1
+> MarkerProbFile	=	K:\apps\Admixem\test\simul3_recomb.txt	#Recombination fraction file generated using option 1
 
 > IgnoreMarkerFreq	=	yes											#Ignore marker frequencies specified in the recombination fraction file and make them reciprocally fixed in the parental pops
 
-> GeneFile		=	K:\apps\admixsimul\test\genes2.txt	#Gene file, which specifies genetic loci underlying phenotypes
+> GeneFile		=	K:\apps\Admixem\test\genes2.txt	#Gene file, which specifies genetic loci underlying phenotypes
 
 > GeneMutationFile	=	genes_mutation.txt	#Define mutational rates and models
 
-> PhenotypeFile	=	K:\apps\admixsimul\test\phenotypes2.txt			#Phenotype File, which specifies formulae from which phenotypes are calculated 
+> PhenotypeFile	=	K:\apps\Admixem\test\phenotypes2.txt			#Phenotype File, which specifies formulae from which phenotypes are calculated 
 
-> OutputFolder	=	K:\apps\admixsimul\test\epistasis\2\		#where should the program spit files into
+> OutputFolder	=	K:\apps\Admixem\test\epistasis\2\		#where should the program spit files into
 
 > pop1_name		=	malinche				#name of parental pop 1
 
@@ -132,7 +132,7 @@ See this example:
 
 > samplefreq	=	5					#write result files every 5 generations. note that generation 0, 1 and 2 will always be written.
 
-> MarkerOutput	=	Off	# Turn off marker output to increase speed. Use this if you just want to use admixsimul to look at phenotype/QTL dynamics
+> MarkerOutput	=	Off	# Turn off marker output to increase speed. Use this if you just want to use Admixem to look at phenotype/QTL dynamics
 
 > SampleMate		=	20	#during mate choice how many males on average does each female sample?
 
@@ -249,7 +249,7 @@ Two columns are needed:
 **Phenotype** - name of phenotype. Remember, you should specify "Sex" so that the program can proceed.
 
 **Formula**  - specify the formula for the phenotype. You can use common mathematical operations such as `+ - * / () pow()` as well as functions such as `sin() cos() exp() sqrt()` etc. **DO NOT** use ` ^ ` for power operation, instead, use the `pow()` function. Formula interpretation is done by a mathematical parser written by Nick Gammon https://github.com/nickgammon/parser.  
-Macros are special variables whose values are filled by admixsimul during runtime. In the phenotype file, macros can be used to refer to genes. For example, chr6_10000000 refers to the so-named gene in the gene file. The value of chr6_10000000 will be calculated during run-time depending on the gene settings as well as the genotypes of the individual. 
+Macros are special variables whose values are filled by Admixem during runtime. In the phenotype file, macros can be used to refer to genes. For example, chr6_10000000 refers to the so-named gene in the gene file. The value of chr6_10000000 will be calculated during run-time depending on the gene settings as well as the genotypes of the individual. 
 
 
 
@@ -266,7 +266,7 @@ Three columns are required in this tab-delimited text file:
 
 **Formula** - Similar to how to specify formulae in the phenotype file, you can use any supported mathematical operations. The operation must return a survival (or acceptance for sexual selection) probability between [0, 1]. An easy way to do this is through a Gaussian function, such as `exp( - pow( Swordlen- 6 , 2)/(2 * pow(1.5,2)))`. This will select the phenotype named "Swordlen" at an optimal value of 6 with the strength of 1.5.  
 
-The following prefixes are supported by admixsimul in the macro variables. 
+The following prefixes are supported by Admixem in the macro variables. 
 
 `My_ ` prefix refers to the focal individual.
 
