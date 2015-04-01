@@ -2,23 +2,27 @@
 
 by Rongfeng (Ray) Cui. http://swordtail.tamu.edu/en/cui.php
 
-This program performs individual-based simulation of admixture of two populations in one or more hybrid zones. Since it also implements mutation, migration, and population size changes, it can also be used as a general simulator for trait evolution.
+This program performs individual-based simulation of admixture between two populations. Since it also implements selection, mutation, migration, and population size changes, it can be used as a general purpose population simulator.
 
 # System requirements
-This program was developed in Visual C++ Express 10.0 mainly focused on Linux compatibility. The source code can be compiled against Win32, Win64 or Linux64 (tested on CentOS and Ubuntu) platforms. To export results to admixmap, installation of the latest version of Php 5 is required. Though the program can be compiled on a 32 bit platform, 2GB of RAM is not sufficient to simulate a realistic number of individuals and marker loci.
+This program was developed in Visual C++ Express 10.0 mainly focused on Linux compatibility. The source code can be compiled in Win32, Win64 or Linux64 (tested on CentOS and Ubuntu) platforms. To export results to admixmap, installation of the latest version of Php 5 is required. Though the program can be compiled on a 32 bit platform, 2GB of RAM is not sufficient to simulate a realistic number of individuals and marker loci.
 
 # Compilation
 ##  Linux (Ubuntu, CentOS) and MacOS X
-  Simply cd to the source directory and type make -f makefileOPENMP. If successful, the binary executable can be found in the ./bin folder. If the bin folder is missing, please mkdir bin prior to making. The serial version, which can be compiled with typing "make", is no longer extensively tested and should not be used in production. 
+To install on any of these systems, simply cd into the source directory and type make -f makefileOPENMP. If successful, the binary executable can be found in the ./bin folder. If the bin folder is missing, please mkdir bin prior to making. The serial version, which can be compiled with typing "make", is no longer extensively tested and should not be used in production. 
 
 ##Win64
-To enable 64bit compilation, you have to first install WinSDK and go through several steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. If you're compiling under windows, turn off "expansion of inline function" in the compiler optimization option, otherwise the program will generate unusable results. Support for windows has not been extensively tested.
+To enable 64bit compilation, you have to first install WinSDK and go through several steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. If you are compiling under windows, turn off "expansion of inline function" in the compiler optimization option, otherwise the program will generate unusable results. Admixem has not been extensively tested on windows.
 
 # Installation:
 Copy Admixem.exe (on windows) or Admixem (on Linux), export_genotype.php and export_phenotype.php to the same folder. Add the folder to the $PATH environment variable.
 
 #OpenMP Support
 Use make -f makefileOPENMP to enable OpenMP support on a multicore machine. Note that output will no longer be exactly repeatable due to randomness in the execution (although the qualitative outcome of the simulation will remain the same). If you use an OpenMP version to run the simulation, we recommend keeping all raw output files. The OpenMP version is the recommended version for production.
+
+# Preparing to run the program
+
+Admixem requires a configuration file and several additional files to specify the locations of markers, recombination parameters, phenotypes, natural selection, and sexual selection. Optionally, users may also want to specify mutation and generations to sample files. We support marker and recombination file generation through running the Admixem program and provide templates for the other required files.
 
 # Usage:
 
