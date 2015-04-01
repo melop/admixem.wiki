@@ -137,14 +137,15 @@ Example configuration file:
 
 >generations = 20 #How many generations to simulate? 
 
->samplefreq = 5 #write result files every 5 generations. Note that generation 0, 1 and 2 will always be written.
+>samplefreq = 5 #Write result files every 5 generations. Note that generation 0, 1 and 2 will always be written.
 
->MarkerOutput = Off # Turn off marker output to increase speed. If turned to On, admix’em will output genotypes for each individual at each marker for all the specified generations.
+>MarkerOutput = Off #Turn off marker output to increase speed. If turned to On, admix’em will output genotypes for each individual at each marker for all the specified generations.
 
 >SampleMate = 20 #During mate choice, how many males on average does each female sample?
-samplegens = samplegens.txt #In addition to generations specified by samplefreq, also output the generation range specified in this file (format example: 100\t150\n)
 
->kids_per_female_func = Poisson #This can be set to Poisson or blank. If poisson, the mean is the expected offspring per female given the carrying capacity. If blank, offspring number is normally distributed with the mean being the same as poisson and variance is 1/4 of the mean.
+>samplegens = samplegens.txt #In addition to generations specified by samplefreq, if this option is present, the program will also output the generation range specified in this file (format example: 100\t150\n)
+
+>kids_per_female_func = Poisson #This can be set to Poisson or left blank. If Poisson, the mean is set to the expected offspring per female given the carrying capacity. If blank, offspring number is normally distributed with the mean being the same as Poisson and variance is 1/4 of the mean.
 
 ### The Marker file ###
 
