@@ -24,9 +24,7 @@ Use make -f makefileOPENMP to enable OpenMP support on a multicore machine. Note
 
 Admixem requires a configuration file and several additional files to specify the locations of markers, recombination parameters, phenotypes, natural selection, and sexual selection. Optionally, users may also want to specify mutation and generations to sample files. We support marker and recombination file generation through running the Admixem program and provide templates for the other required files.
 
-# Usage:
-
-## Marker and recombination file generation:
+## Generating marker and recombination files:
 
 Execute Admixem.exe (Win) or admixsimulOPENMP (Linux):
 
@@ -67,20 +65,17 @@ Finally, the program will ask you to specify recombination rate differences betw
 
 `Fold difference between female:male [0.1,10]:`
 
-Simulation:
-
-Setting up a configuration file
+## Setting up the configuration file:
 
 The configuration file is a tab-delimited text file with variable names followed by a tab, then by "=", then by another tab, then the value. Comments starts with "#". **We recommend using the provided configuration file as a template.** Variable names are case-sensitive.
 
-
 Example configuration file:
 
->RandomSeed = 0.33 #Specify the same random seed to repeat the simulation. If OpenMP is enabled the exact results will not be repeatable regardless of this setting. Put spaces around = sign!
+>RandomSeed = 0.33 #Specify the same random seed to repeat the simulation. If OpenMP is enabled the exact results will not be repeatable regardless of this setting. Put spaces around = sign, RandomSeed=0.33 will not be parsed properly
 
 >MarkerFile = simul_markers.txt #Marker File Containing marker info generated using option 1. 
 
->NaturalSelection = naturalsel_disruptive.txt #definition of natural selection function
+>NaturalSelection = naturalsel_disruptive.txt #file containing natural selection functions
 
 >SexualSelection = sexualsel.txt #definition of sexual selection function
 
