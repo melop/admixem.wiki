@@ -147,43 +147,24 @@ Example configuration file:
 
 >kids_per_female_func = Poisson #This can be set to Poisson or left blank. If Poisson, the mean is set to the expected offspring per female given the carrying capacity. If blank, offspring number is normally distributed with the mean being the same as Poisson and variance is 1/4 of the mean.
 
-### The Marker file ###
-
-The marker file is generated automatically and has the following header:
-
-`HaploidChromosomeNum = 3`
-
-`RandomSeed = 0.3`
-
-`Pop1AvgAlleleFreq = 1`
-
-`Pop1AvgAlleleFreqStdev = 0`
-
-`Pop2AvgAlleleFreq = 1`
-
-`Pop2AvgAlleleFreqStdev = 0`
-
-In the marker file each chromosome has the following header:
-`:chr 1	len = 2.3e+07	centromere = 2.3e+07	paternaltransbias = 0.5`
-
-The last parameter "paternaltransbias" is optional and refers to the probability of transmitting the paternal chromosome into gametes. By default this is 0.5, meaning that paternal and maternal chromosomes are equally likely to be passed into gametes. When this is set to 0, only the maternal copy will be passed into gametes. This can simulate the mitochondrion (REMEMBER, disable recombination for this chromosome in the recombination file). When calculating phenotypes, only use the values of the A2 alleles if simulating mitochondrial markers. For example, chr1_100000_a2 refers to the allele inherited from the mother.
-
 ### The genes file:
-This tab-delimited file gives the genomic positions and other information about the focal loci in your simulation. Note: this file should not contain all the markers in your simulation, only those under selection and the sex-determining region. 
+This tab-delimited file gives the genomic positions and other information about the focal loci in your simulation. 
+
+Note: this file should not contain all the markers in your simulation, only those under selection and the sex-determining region. 
 
 *IMPORTANT: sort this file in excel by Chromosome and then position! *
 
-These columns are needed:
+The following entries columns are required in the genes file:
 
-**name	** - should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the next two columns.
+**name	** - name of the locus, which should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the following two columns.
 
 **Chromosome**	- Chromosome number
 
-**position** - position of gene, in bp
+**position** - position of gene on the chromosome, in bp
 
-**Dominant Allele**	- Label of the "dominant" allele, only one character allowed (for e.g. A). 
+**Dominant Allele** - Label of the "dominant" allele, only one character allowed (for e.g. A). 
 
-**Dominant Allele Value**	- the allele's "value" for calculating phenotypes (for e.g. 1).
+**Dominant Allele Value** - the allele's "value" for calculating phenotypes (for e.g. 1), see more detailed descriptions below.
 
 **Recessive Allele**	- Label of the "recessive" allele, only one character allowed (for e.g. a).
 
@@ -191,26 +172,26 @@ These columns are needed:
 
 **Mode	**- *Dominant* - the locus will take on the value of the dominant allele. *Additive* - the locus will take on the summation of the values of the alleles; this can allow for flexible implementation of dominance in the phenotypes file (see below). For example, this will result in the value of 2 for an AA genotype, the value of 3 for an Aa genotype, and the value of 4 for an aa genotype.  Each of these genotypes can then be given different fitnesses in the phenotypes file (see below). *Hemizygous* - the genome can never homozygous for the "dominant" allele.
 
-**Dominant Freq Pop1**	- the frequency of the "dominant" allele in pop1
+**Dominant Freq Pop1**	- the frequency of the "dominant" allele in pop1 (0-1)
 
-**Dominant Freq Pop2**	- the frequency of the "dominant" allele in pop2
+**Dominant Freq Pop2**	- the frequency of the "dominant" allele in pop2 (0-1)
 
-Note that sex also needs to be specified in the genes file. The sex ratio in the configuration only acts as a filter in generation 0. If your genetic and phenotypic settings for sex (say, only females are produced) cannot meet these sex ratio filters (say 0.5), then the program will not stop but try to create more individuals until it meets the filter. For a typical XY organism, specify a sex-determining locus in the gene file:
+Note that sex also needs to be specified in the genes file. The sex ratio in the configuration only acts as a filter in generation 0. For a typical XY organism, a sex-determining locus in the gene file could be specified with the following:
 
 `chr10_3000000 10 3000000 A 1 a 0 Hemizygous 0.5 0.5`
 
-The "dominant allele" of this sex-determining locus has the frequencies of 0.5 in both parental populations and takes on the value 1. The "Sex" phenotype will evaluate to 1 when the sex determining locus has a "dominant allele". If "Sex" evaluates to non-zeros, the individual will be treated as male, otherwise female. Note that you should specify the "Mode" of the sex-determining locus as Hemizygous, so that only Aa or aa genotypes are created during initialization of parental pops. This program doesn't deal with environmental sex-determination yet.
+The "dominant allele" of this sex-determining locus has the frequency of 0.5 in both parental populations and takes on the value 1. The "Sex" phenotype will evaluate to 1 when the sex determining locus has a "dominant allele". If "Sex" evaluates to non-zeros, the individual will be treated as male, otherwise female. Note that you should specify the "Mode" of the sex-determining locus as Hemizygous, so that only Aa or aa genotypes are created during initialization of parental pops. This program does not currently allow environmental sex-determination.
 
 ### Phenotype file
-The phenotype file allows you to specify complex mathematically rules coding for phenotypes. Two columns are required, phenotype and formula.
+The phenotype file allows you to specify the relationship between genotype and phenotype. This can range from a phenotype controlled by a single locus to phenotypes controlled by complex mathematical rules as a result of genotypes at many loci and environmental variables. Two columns are required in this file, the phenotype name and formula.
 
 **Phenotype** - name of phenotype. 
 
 **Formula**  - specify the formula for the phenotype. You can use common mathematical operations such as `+ - * / () pow()` as well as functions such as `sin() cos() exp() sqrt()` etc. **DO NOT** use ` ^ ` for power operation, instead, use the `pow()` function. Formula interpretation is done by a mathematical parser written by Nick Gammon https://github.com/nickgammon/parser.  
 
-Remember, you should specify "Sex" for the sex-determining locus.
+The phenotype "Sex" must be included for the sex-determining locus.
 
-Here is an example phenotypes file for selection on only one locus, using the example genotype values outline in the previous section for chromosome 1 site 12901506:
+Here is an example phenotypes file for selection on only one locus, using the example genotype values outlined in the previous section for chromosome 1 site 12901506:
 
 `Phenotypes      Formula`
 
@@ -450,3 +431,24 @@ This file contains the mean and standard deviations for each phenotype in each p
 
 **Exporting to admixmap**
 You can use the program's option 2 to export a simulated dataset to admixmap. Make sure that php is installed and php.exe is in your $PATH. The program does not currently support subsampling so you will need to put -1 -1 -1 when prompted for sample size. 
+
+### Other options - simulating the mitochondria or Y-chromosome ###
+
+The marker file is generated automatically and has the following header:
+
+`HaploidChromosomeNum = 3`
+
+`RandomSeed = 0.3`
+
+`Pop1AvgAlleleFreq = 1`
+
+`Pop1AvgAlleleFreqStdev = 0`
+
+`Pop2AvgAlleleFreq = 1`
+
+`Pop2AvgAlleleFreqStdev = 0`
+
+In the marker file each chromosome has the following header:
+`:chr 1	len = 2.3e+07	centromere = 2.3e+07	paternaltransbias = 0.5`
+
+The last parameter "paternaltransbias" is optional and refers to the probability of transmitting the paternal chromosome into gametes. By default this is 0.5, meaning that paternal and maternal chromosomes are equally likely to be passed into gametes. When this is set to 0, only the maternal copy will be passed into gametes. This can simulate the mitochondrion (REMEMBER, disable recombination for this chromosome in the recombination file). When calculating phenotypes, only use the values of the A2 alleles if simulating mitochondrial markers. For example, chr1_100000_a2 refers to the allele inherited from the mother.
