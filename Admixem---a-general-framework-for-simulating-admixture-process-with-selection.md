@@ -171,7 +171,7 @@ The last parameter "paternaltransbias" is optional and refers to the probability
 ### The genes file:
 This tab-delimited file gives the genomic positions and other information about the focal loci in your simulation. Note: this file should not contain all the markers in your simulation, only those under selection and the sex-determining region. 
 
-*IMPORTANT: sort this file in excel by Chromosome and then position, failure of doing so will cause unusual behavior of the program! *
+*IMPORTANT: sort this file in excel by Chromosome and then position! *
 
 These columns are needed:
 
