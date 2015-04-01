@@ -22,7 +22,7 @@ Use make -f makefileOPENMP to enable OpenMP support on a multicore machine. Note
 
 # Preparing to run the program
 
-Admixem requires a configuration file and several additional files to specify the locations of markers, recombination parameters, phenotypes, natural selection, and sexual selection. Optionally, users may also want to specify mutation and generations to sample files. We support marker and recombination file generation through running the Admixem program and provide templates for the other required files.
+Admixem requires a configuration file and several additional files to specify the locations of markers, recombination parameters, focal markers ("genes"), phenotypes, natural selection, and sexual selection. Optionally, users may also want to specify mutation and generations to sample files. We support marker and recombination file generation through running the Admixem program and provide templates for the other required files.
 
 ## Generating marker and recombination files:
 
@@ -75,57 +75,57 @@ Example configuration file:
 
 >MarkerFile = simul_markers.txt #Marker File Containing marker info generated using option 1. 
 
->NaturalSelection = naturalsel_disruptive.txt #file containing natural selection functions
+>NaturalSelection = naturalsel.txt #file containing natural selection functions
 
->SexualSelection = sexualsel.txt #definition of sexual selection function
+>SexualSelection = sexualsel.txt #file containing sexual selection function
 
 >MarkerProbFile = simul_recomb.txt #Recombination fraction file generated using option 1
 
->IgnoreMarkerFreq = yes #Ignore marker frequencies specified in the recombination fraction file and treat all markers as reciprocally fixed in the parental pops
+>IgnoreMarkerFreq = yes #setting this option to yes will treat all markers as ancestry informative, regardless of their frequency specified in the markers file 
 
->GeneFile = genes.txt #Gene file, which specifies genetic loci underlying phenotypes
+>GeneFile = genes.txt #file that specifies the loci underlying phenotypes and their location
 
->GeneMutationFile = genes_mutation.txt #Define mutational rates and models
+>GeneMutationFile = genes_mutation.txt #define mutation rates and models
 
->PhenotypeFile = phenotypes.txt #Phenotype File, which specifies formulae from which phenotypes are calculated 
+>PhenotypeFile = phenotypes.txt #Phenotype File, which specifies the formula from which phenotypes are calculated 
 
->OutputFolder = epistasis\2\ #where should the program spit files into
+>OutputFolder = epistasis\2\ #name of the output folder
 
->pop1_name = malinche #name of parental pop 1
+>pop1_name = malinche #name of parental population 1
 
->pop1_ancestry_label = m #only one character is allowed, this is used in the output file to specify the real ancestry of a marker
+>pop1_ancestry_label = m #only one character is allowed, this is used in the output genes and markers files to specify the true ancestry of a marker
 
 >pop2_name = birchmanni #name of parental pop 2
 
->pop2_ancestry_label = b #only one character is allowed
+>pop2_ancestry_label = b #only one character is allowed, this is used in the output genes and markers files to specify the true ancestry of a marker
 
->hybrid_name = hybridzone #name of hybrid pop 0
+>hybrid_name = hybridzone #name of hybrid population 0
 
->hybrid1_name = hybridzone1 #name of hybrid pop 1
+>hybrid1_name = hybridzone1 #name of hybrid population 1 (note, an arbitrary number of hybrid populations can be specified)
 
->pop1_init_size = 200 #how many individuals to create in the initial parental pop 1
+>pop1_init_size = 1000 #how many individuals to create in the source parent 1 population
 
->pop2_init_size = 200 #how many individuals to create in the initial parental pop 2
+>pop2_init_size = 1000 #how many individuals to create in the source parent 2 population
 
->pop1_size_limit = 200 #Par 1 Size limit
+>pop1_size_limit = 1000 #Parent 1 source population size limit
 
->pop2_size_limit = 200 #Par 2 Size Limit
+>pop2_size_limit = 1000 #Parent 2 source population size Limit
 
->hybrid_size_limit = 2000 #Hybrid Pop 0 Size Limit 
+>hybrid_size_limit = 1000 #Hybrid Population 0 Size Limit 
 
->hybrid1_size_limit = 2000 #Hybrid Pop 1 Size Limit
+>hybrid1_size_limit = 1000 #Hybrid Population 1 Size Limit (note, this must be defined for all hybrid populations being simulated)
 
->pop1_male_ratio = 0.5 #Sex ratio of pop1, see below
+>pop1_male_ratio = 0.5 #Sex ratio of population 1, see below
 
->pop2_male_ratio = 0.5 #Sex ratio of pop2
+>pop2_male_ratio = 0.5 #Sex ratio of population 2
 
->gen1_pop1_to_hybrid = 100 #In generation 0 , the hybrid pop is empty. So you need to let animals come into the hybrid zone to breed
+>gen1_pop1_to_hybrid = 100 #In generation 0, the hybrid population is empty. Hybrid populations can be filled from individuals from the parental (or other hybrid populations) at any time after generation 0 with migration. This parameter refers to migration from parental species 1. It can be set to have migration occur at a different generation with "gen10_", for example.
 
->gen1_pop2_to_hybrid1 = 100 #You can specify gene flow between any two pops by following this format: gen1_outofpop_to_intopop
+>gen1_pop2_to_hybrid1 = 100 #In generation 0, the hybrid population is empty. Hybrid populations can be filled from individuals from the parental (or other hybrid populations) at any time after generation 0 with migration. This parameter refers to migration from parental species 2. It can be set to have migration occur at a different generation with "gen10_", for example.
 
 >migration_only_first_gen = no #Is gene flow only occurring at the beginning of the simulation? If no, the following parameters of gene flow will be used for later generations
 
->pop1_to_hybrid = 100 #Number of individuals from pop1 to hybrid zone in each gen. If you omit any pairs of pops, it will be default as 0
+>pop1_to_hybrid = 100 #Number of individuals from parent 1 to hybrid population 0 each generation (continuous migration). If you omit any pairs of populations, the program assume that migration between those populations is zero. It is also possible to specify migration rates instead of migration of a set number of individuals. This can be set with "UseBinomMigrationRate = yes" and then specifying rates for these values, for example pop1_to_hybrid = 0.02 
 
 >pop2_to_hybrid = 0
 
