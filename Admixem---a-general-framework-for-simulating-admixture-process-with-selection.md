@@ -45,7 +45,11 @@ The program will then save the marker setup to the specified file.and then it wi
 
 `Do you want to generate random recombination probabilities along these chromosomes? y - yes, n - no:`
 
-Total expected recombination events per meiosis. If you want on average 1 recombination per arm, set this to 4n where n is the number of chromosomes. These events will be distributed over the genome depending on size of arms. 
+To generate the recombination file, answer yes. The program will then ask:
+
+`Total expected recombination events per meiosis.` 
+
+If you want on average 1 recombination per arm, set this to 4n where n is the number of chromosomes. These events will be distributed over the genome depending on size of arms. 
 
 Next the program will ask about the distribution of recombination events: 
 
@@ -53,7 +57,7 @@ Next the program will ask about the distribution of recombination events:
 
 1 – Uniform: The recombination events are uniformly distributed along the chromosome regardless of the sites position relative to the centromere.
 
-** New RECOMMENDED option for uniform recombination rate: ** if you're using uniform distribution, you only need to provide at least 1 pre-defined break point/chromosome in this setting (which will be ignored later), and ask Admixem to draw a random breakpoint on demand during run time, by setting the option `UseUniformRec	=	yes` in the main configuration file.
+** New RECOMMENDED option for uniform recombination rate: ** if you're using a uniform distribution, you only need to provide at least 1 pre-defined break point/chromosome in this setting, and ask Admixem to draw a random breakpoint on demand during run time, by setting the option `UseUniformRec	=	yes` in the main configuration file.
 
 2 – Parabola:  The recombination fraction increases as a function of the distance from the centromere. This will make recombination very unlikely near the centromere and extremely frequent close to the telomere. If you choose this option, provide the shape parameter for males and females.
 
@@ -186,14 +190,16 @@ Here is an example of a genes file for a simulation with three loci of interest:
 
 `chr10_3000000 10 3000000 A       1        a         0   Hemizygous 0.5         0.5`
 
-Note that sex also needs to be specified in the genes file. The sex ratio in the configuration only acts as a filter in generation 0. For a typical XY organism, a sex-determining locus in the gene file could be specified with the following:
+Note that sex needs to be specified in the genes file. The sex ratio in the configuration only acts as a filter in generation 0. For a typical XY organism, a sex-determining locus in the gene file could be specified with the following:
 
 `chr10_3000000 10 3000000 A       1       a          0   Hemizygous 0.5        0.5`
 
 The "dominant allele" of this sex-determining locus has the frequency of 0.5 in both parental populations and takes on the value 1. The "Sex" phenotype will evaluate to 1 when the sex determining locus has a "dominant allele". If "Sex" evaluates to non-zeros, the individual will be treated as male, otherwise female. Note that you should specify the "Mode" of the sex-determining locus as Hemizygous, so that only Aa or aa genotypes are created during initialization of parental pops. This program does not currently allow environmental sex-determination.
 
 ### Phenotype file
-The phenotype file allows you to specify the relationship between genotype and phenotype. This can range from a phenotype controlled by a single locus to phenotypes controlled by complex mathematical rules as a result of genotypes at many loci and environmental variables. Two columns are required in this file, the phenotype name and formula.
+The phenotype file allows you to specify the relationship between genotype and phenotype. This can range from a phenotype controlled by a single locus to phenotypes controlled by genotypes at many loci and environmental variables. The phenotypes formulas can also incorporate complex mathematical rules (see below). 
+
+Two columns are required in this file, the phenotype name and formula.
 
 **Phenotype** - name of phenotype. 
 
@@ -201,33 +207,28 @@ The phenotype file allows you to specify the relationship between genotype and p
 
 The phenotype "Sex" must be included for the sex-determining locus.
 
-Here is an example phenotypes file for selection on only one locus, using the example genotype values outlined in the previous section for chromosome 1 site 12901506:
+Here is an example phenotypes file for selection on only one locus. Using the example genotype values outlined in the previous section for chromosome 1 site 10000, the value of of the AA genotype is 2 (1+1), the value of the Aa genotype is 3 (1+2), and the value of the aa genotype is 4 (2+2). Using these unique numbers to identify each genotype, we can specify fitness for each genotype in the phenotypes file.
 
 `Phenotypes      Formula`
 
-`Trait0  chr1_12901506`
+`Trait0  chr1_10000`
 
-`Fitness0        fIs=chr1_12901506, if(fIs==2,0.9,if(fIs==3,0.95,if(fIs==4,1,0)))`
+`Fitness0        fIs=chr1_10000, if(fIs==2,0.9,if(fIs==3,0.95,if(fIs==4,1,0)))`
 
-`Sex     chr21_500000`
+`Sex     chr10_3000000`
 
 In this case, the relative fitness of the AA genotype is 0.9 and the locus is codominant.
 
-Macros are special variables whose values are filled by Admixem during runtime. In the phenotype file, macros can be used to refer to genes. For example, chr6_10000000 refers to the this gene in the gene file. The value of chr6_10000000 will be calculated during run-time depending on the gene settings as well as the genotypes of the individual. 
-
-**NEW feature** - You can now refer to parents' phenotypes by using Phe_Mom_PhenotypeName or Phe_Dad_PhenotypeName. This feature now allows simulation of culturally (independent of genes) transmitted traits (memes).
-
-
 ### Natural selection file and Sexual selection file
-Selection (frequency-independent and frequency-dependent) are specified in two separate files. They have the same formats and thus will be discussed together.
+Selection is specified in two separate files. The Natural selection file contains fitness information for traits or genotypes that affect viability. The Sexual selection file contains fitness information for traits or genotypes that affect mating success. They have the same format and thus will be described together.
 
 Three columns are required in these tab-delimited text files:
 
-**Population** - the population to apply this selection rule to, use the population names you specified in the main configuration. Again, these are case-sensitive.
+**Population** - the population to apply this selection rule to. Use the population names you specified in the main configuration. Again, these names are case-sensitive.
 
 **Generation** - Specify when to apply this rule. Use -1 to apply this to all generations. If you specify a positive integer other than 1, then this rule will override all global rules (-1 rules) in that generation.
 
-**Formula** - Similar to how to specify formula in the phenotype file, you can use any supported mathematical operations. The operation must return a probability between 0 and 1. If fitness is simply dependent on the genotype at chromosome 1 site 12901506,  and this genotype only affects fitness in the hybrid population, your natural selection file should read:
+**Formula** - Formula to calculate overall individual fitness. Similar to in the phenotypes files, any supported mathematical operations can be used. The operation must return a probability between 0 and 1. If fitness is simply dependent on the genotype at chromosome 1 site 10000, and this genotype only affects fitness in the hybrid population, your natural selection file should read:
 
 `Population      Gen     Selection`
 
@@ -247,13 +248,39 @@ Alternatively if fitness is the multiplicative effect of multiple loci under sel
 
 `hyb     -1      Fitness0*Fitness1*Fitness2*Fitness3`
 
-For sexual selection, the format is identical, except that the value describes the probability of mating instead of the probability of survival. 
+For sexual selection, the format is identical, except that the value describes the probability of mating instead of the probability of survival. If all females in the hybrid population prefer mating with males with the AA genotype, your sexual selection file might read:
+
+`Population Gen  Selection`
+
+`malinche   -1    1`
+
+`birchmanni -1   1`
+
+`hyb     -1      if(Courter_Trait0==2,0.9,0.5)`
+
+In this case if the randomly selected male from the population has the genotype AA at Trait0 (trait name based on designation in the phenotypes file), he has a 90% probability of mating success. If he has any other genotype, his probability of mating success is 0.5. 
+
+We can also specify sexual selection as a function of the female's phenotype. For example:
+
+`Population Gen  Selection`
+
+`malinche   -1    1`
+
+`birchmanni -1   1`
+
+`hyb     -1      if(My_Trait0==Courter_Trait0,0.9,0.5)`
+
+In this scenario, males have a high probability of mating success if their genotype matches the genotype of the focal female (90%) and lower probability if it does not (50%).
 
 An example of how this might be implemented for sexual selection is through a Gaussian function, such as:
 
 `exp( - pow( Swordlen- 6 , 2)/(2 * pow(1.5,2)))`
 
 This will select the phenotype named "Swordlen" at an optimal value of 6 with the strength of 1.5. 
+
+### Specifying more complex selection and using population variables
+
+**NEW feature** - You can now refer to parents' phenotypes by using Phe_Mom_PhenotypeName or Phe_Dad_PhenotypeName. This feature now allows simulation of culturally (independent of genes) transmitted traits (memes).
 
 The following prefixes are supported by Admixem in the macro variables. 
 
@@ -278,61 +305,6 @@ Similar to the above two prefixes, you can also refer to the phenotypic average 
 For example, to specify frequency-independent sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the `My_ ` prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, `My_Swordlen` is equivalent to `Swordlen`.
 
 If you want selection to act on only one sex, you can use the following formula: `if (Sex, [formula for male], [formula for female])`. Remember that Sex is set to 0 for females and 1 for males.
-
-###samplegens file
-
-This file lets you specify additional generations to output. This is useful if you do not want to waste disk space on intermediate generations. This file can contains multiple lines, each with 1 or 2 columns. For example:
-
->21
-
->23
-
->45    49
-
-This file will make the program sample generation 21, 23 and 45-49, in addition to generations specified by the samplefreq parameter. Note that generations 0, 1 and 2 are always output. 
-
-##The gene mutation file:
-
-This tab-delimited file gives the genomic positions and other information about the focal loci in your simulation for which you want to allow mutation.
- 
-*IMPORTANT: the first three columns of this file need to exactly match the gene file. The genes also need to be listed the same order. Failure to do so will result in undefined behavior of the program. *
-
-There is a long and short line format, for the SHORT format, these columns are needed:
-
-**name** - should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the next two columns.
-
-**Chromosome** - Chromosome number
-
-**position** - position of gene, in bp
-
-**Mutation Prob** - The probability of mutation of this locus on one haplotype per meiosis. 
-
-**Lower** - Lowerbound of the genic value of an allele at this locus
-
-**Upper** - Upperbound of the genic value of an allele at this locus
-
-**Formula** - the new genic value of the allele will be evaluated by this formula. Use rand([upper]) function to generate a random number from 0~[upper], and then you can rescale this to the value you want. The variable CurrVal holds the current genic value. For example, CurrVal+(rand(200)/100-1)*3 will plus or minus a random number between [-3, 3] to the current genic value.
-
-For the LONG format, you can further specify what population and generation range you want the mutation to occur in:
-name - Same as SHORT format.
-
-**Chromosome** - Same as SHORT format.
-
-**position** - Same as SHORT format.
-
-**Population** - Name of the population to apply rule to. Specially !ANYPOP means apply to all pops. !ANYPOP is default for the SHORT format.
-
-**StartingGen** - apply rule starting from what generation (inclusive), -1 means apply to all generations.
-
-**EndGen** - apply rule starting until what generation (inclusive).
-
-**Mutation Prob** - Same as SHORT format.
-
-**Lower** - Same as SHORT format.
-
-**Upper** - Same as SHORT format.
-
-**Formula** - Same as SHORT format.
 
 ### Output files
 **Gen[Number of Generation]_genes.txt**
@@ -441,6 +413,61 @@ This file contains the mean and standard deviations for each phenotype in each p
 
 **Exporting to admixmap**
 You can use the program's option 2 to export a simulated dataset to admixmap. Make sure that php is installed and php.exe is in your $PATH. The program does not currently support subsampling so you will need to put -1 -1 -1 when prompted for sample size. 
+
+###Optional files - the samplegens file
+
+This file lets you specify additional generations to output. This is useful if you do not want to waste disk space on intermediate generations. This file can contains multiple lines, each with 1 or 2 columns. For example:
+
+>21
+
+>23
+
+>45    49
+
+This file will make the program sample generation 21, 23 and 45-49, in addition to generations specified by the samplefreq parameter. Note that generations 0, 1 and 2 are always output. 
+
+##Optional files - the gene mutations file:
+
+This tab-delimited file gives the genomic positions and other information about the focal loci in your simulation for which you want to allow mutation.
+ 
+*IMPORTANT: the first three columns of this file need to exactly match the gene file. The genes also need to be listed the same order. Failure to do so will result in undefined behavior of the program. *
+
+There is a long and short line format, for the SHORT format, these columns are needed:
+
+**name** - should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the next two columns.
+
+**Chromosome** - Chromosome number
+
+**position** - position of gene, in bp
+
+**Mutation Prob** - The probability of mutation of this locus on one haplotype per meiosis. 
+
+**Lower** - Lowerbound of the genic value of an allele at this locus
+
+**Upper** - Upperbound of the genic value of an allele at this locus
+
+**Formula** - the new genic value of the allele will be evaluated by this formula. Use rand([upper]) function to generate a random number from 0~[upper], and then you can rescale this to the value you want. The variable CurrVal holds the current genic value. For example, CurrVal+(rand(200)/100-1)*3 will plus or minus a random number between [-3, 3] to the current genic value.
+
+For the LONG format, you can further specify what population and generation range you want the mutation to occur in:
+name - Same as SHORT format.
+
+**Chromosome** - Same as SHORT format.
+
+**position** - Same as SHORT format.
+
+**Population** - Name of the population to apply rule to. Specially !ANYPOP means apply to all pops. !ANYPOP is default for the SHORT format.
+
+**StartingGen** - apply rule starting from what generation (inclusive), -1 means apply to all generations.
+
+**EndGen** - apply rule starting until what generation (inclusive).
+
+**Mutation Prob** - Same as SHORT format.
+
+**Lower** - Same as SHORT format.
+
+**Upper** - Same as SHORT format.
+
+**Formula** - Same as SHORT format.
 
 ### Other options - simulating the mitochondria or Y-chromosome ###
 
