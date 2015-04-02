@@ -220,7 +220,7 @@ Here is an example phenotypes file for selection on only one locus. Using the ex
 In this case, the relative fitness of the AA genotype is 0.9 and the locus is codominant.
 
 ### Natural selection file and Sexual selection file
-Selection is specified in two separate files. The Natural selection file contains fitness information for traits or genotypes that affect viability. The Sexual selection file contains fitness information for traits or genotypes that affect mating success. They have the same format and thus will be described together.
+Selection is specified in two separate files. The Natural selection file contains information used by the program to calculate an individual's probability of survival. The Sexual selection file contains fitness information for traits or genotypes that affect mating success. They have the same format and thus will be described together.
 
 Three columns are required in these tab-delimited text files:
 
