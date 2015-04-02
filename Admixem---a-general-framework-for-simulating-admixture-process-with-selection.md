@@ -176,9 +176,19 @@ The following entries columns are required in the genes file:
 
 **Dominant Freq Pop2**	- the frequency of the "dominant" allele in pop2 (0-1)
 
+Here is an example of a genes file for a simulation with three loci of interest:
+
+`name chrom position Allele1 Allele1val Allele2 Allele2val Mode Freqal1pop1 Freqal1pop2`
+
+`chr1_10000 1  10000      A       1        a         2   Additive   1.00       0.00`
+
+`chr2_500000 2  500000    B       4        b         8   Additive   1.00       0.00`
+
+`chr10_3000000 10 3000000 A       1        a         0   Hemizygous 0.5         0.5`
+
 Note that sex also needs to be specified in the genes file. The sex ratio in the configuration only acts as a filter in generation 0. For a typical XY organism, a sex-determining locus in the gene file could be specified with the following:
 
-`chr10_3000000 10 3000000 A 1 a 0 Hemizygous 0.5 0.5`
+`chr10_3000000 10 3000000 A       1       a          0   Hemizygous 0.5        0.5`
 
 The "dominant allele" of this sex-determining locus has the frequency of 0.5 in both parental populations and takes on the value 1. The "Sex" phenotype will evaluate to 1 when the sex determining locus has a "dominant allele". If "Sex" evaluates to non-zeros, the individual will be treated as male, otherwise female. Note that you should specify the "Mode" of the sex-determining locus as Hemizygous, so that only Aa or aa genotypes are created during initialization of parental pops. This program does not currently allow environmental sex-determination.
 
