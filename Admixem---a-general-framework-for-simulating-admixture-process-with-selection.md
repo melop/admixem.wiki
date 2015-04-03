@@ -304,31 +304,46 @@ Sexual selection file
 
 In this case, females evaluate the sampled male using a Gaussian function based on the similarity of the sampled male to their paternal phenotype. The "choosiness" (i.e. the slope of the Gaussian function) can be set to lower values (<1.5) to make the females in the population more choosy, or higher values (>1.5) to make the females in the population less choosy. 
 
+Another example of a population level variable is the prefix "Pop_Avg_". To simulate frequency dependent selection on a trait called "Trait0" in the phenotypes file, the following entry could be used in the Natural Selection file:
+
+Natural selection file
+`Population	Gen	Selection`
+`Parent1	-1	1       exp( - pow( Signal – Pop_Avg_Signal , 2)/(2 * pow(1.5,2)))  `
+`Parent2	-1	1       exp( - pow( Signal – Pop_Avg_Signal , 2)/(2 * pow(1.5,2)))  `
+`HybridZone	-1 	exp( - pow( Signal – Pop_Avg_Signal , 2)/(2 * pow(1.5,2)))  `
+
+Based on this function, individuals with phenotypes closest to the population mean have the highest fitness.
+
+The following is a list and definitions of available predefined variables in Admixem:
+
+
+
+Phenotype prefix	Meaning
+My_	 focal individual  
+Courter_	 phenotype of the male sampled for a potential mating event  
+PopCourter_Avg_	 population mean of a certain phenotype of all courters (males)  
+PopCourter_Std_	 population standard deviation of a certain phenotype of all courters (males)  
+PopChooser_Avg_	 population mean of a certain phenotype of all choosers (females)  
+PopChooser_Std_	 population standard deviation of a certain phenotype of all choosers (females)  
+Pop_Avg_	 population mean of a certain phenotype of all individuals  
+Pop_Std_	 population standard deviation of a certain phenotype of all individuals  
+PrevGenCurrPop_Avg_	Pop_Avg_ of the previous generation, for use in the current population  
+PrevGenCurrPop_Std_	Pop_Std_ of the previous generation, for use in the current population  
+PrevGenCurrPopCourter_Avg_	PopCourter_Avg_ of the previous generation, for use in the current population  
+PrevGenCurrPopCourter_Std_	PopCourter_Std_ of the previous generation, for use in the current population  
+PrevGenCurrPopChooser_Avg_	PopChooser_Avg_ of the previous generation, for use in the current population  
+PrevGenCurrPopChooser_Std_	PopChooser_Std_ of the previous generation, for use in the current population  
+PrevGenPrevPop_Avg_	If an individual is a migrant from another population, one may be interested in basing its phenotype or preferences on the population it migrated from. This value is the Pop_Avg_ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPop_Avg_  
+PrevGenPrevPop_Std_	This value is the Pop_Std_ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPop_Std  
+PrevGenPrevPopCourter_Avg_	This value is the PopCourter_Avg _ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopCourter_Avg_  
+PrevGenPrevPopCourter_Std_	This value is the PopCourter_Std _ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopCourter_Std_  
+PrevGenPrevPopChooser_Avg_	This value is the PopChooser_Avg _ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopChooser_Avg_  
+PrevGenPrevPopChooser_Std_	This value is the PopChooser_Std of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopChooser_Std_  
+Dad_	Father’s phenotype  
+Mom_	Mother’s phenotype  
+
+
 **NEW feature** - You can now refer to parents' phenotypes by using Phe_Mom_PhenotypeName or Phe_Dad_PhenotypeName. This feature now allows simulation of culturally (independent of genes) transmitted traits (memes).
-
-The following prefixes are supported by Admixem in the macro variables. 
-
-`My_ ` prefix refers to the focal individual.
-
-`Courter_ ` refers to the phenotype of the courting individual. 
-
-`PopCourter_Avg_` and  `PopCourter_Std_` refers to the population mean and standard deviation of a certain phenotype of all courters (males).
-
-`PopChooser_Avg_` and  `PopChooser_Std_` refers to the population mean and standard deviation of a certain phenotype of all choosers(females).
-
-`Pop_Avg_` and  `Pop_Std_` refers to the population mean and standard deviation of a certain phenotype of all individuals.
-
-Similar to the above two prefixes, you can also refer to the phenotypic average or standard deviations of the previous generations. Complexities arise from migration, therefore two types of previous populations are distinguished: "CurrPop" and "PrevPop". CurrPop refers to the current population the individual is in, PrevPop is the original population the individual was from if it was a new migrant. If an individual did not migrate, CurrPop is equal to PrevPop. The following 12 macros are available in the sexual selection file, and their meanings are the same as the above 6.
-
-`PrevGenCurrPop_Avg_`, `PrevGenCurrPop_Std_`; `PrevGenCurrPopCourter_Avg_`, `PrevGenCurrPopCourter_Std_`;`PrevGenCurrPopChooser_Avg_`, `PrevGenCurrPopChooser_Std_`;  
-
-`PrevGenPrevPop_Avg_`, `PrevGenPrevPop_Std_`; `PrevGenPrevPopCourter_Avg_`, `PrevGenPrevPopCourter_Std_`;`PrevGenPrevPopChooser_Avg_`, `PrevGenPrevPopChooser_Std_`; 
-
-`Dad_` and `Mom_` refer to the phenotype of an individual’s father or mother. These two macros are only available in the sexual selection file.
-
-For example, to specify frequency-independent sexual selection, one can use `exp( -pow( My_PrefSwordlen - Courter_Swordlen , 2)/(2*pow(2 , 2)))`. Keep in mind that the `My_ ` prefixes can be omitted, especially in the natural selection file, to make it semantically more appealing. Therefore, `My_Swordlen` is equivalent to `Swordlen`.
-
-If you want selection to act on only one sex, you can use the following formula: `if (Sex, [formula for male], [formula for female])`. Remember that Sex is set to 0 for females and 1 for males.
 
 ### Output files
 **Gen[Number of Generation]_genes.txt**
