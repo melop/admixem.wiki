@@ -397,7 +397,7 @@ This file has the same format as the gene output file. The two alleles are repre
 `425436	5	0	416878	416332	-1	ab	ab	ab	ab`
 
 **Gen[Number of Generation]_phenotypes.txt**
-This file contains the same initial columns as the above two files and a header. Phenotypic values and fitnessesare listed for each individual for each trait. For example:
+This file contains the same initial columns as the above two files and a header. Phenotypic values and fitnesses are listed for each individual for each trait. For example:
 
 `cut -f 1-8 Gen50_phenotypes.txt | tail`
 
@@ -446,6 +446,7 @@ This file contains the mean and standard deviations for each phenotype in each p
 
 `5	Trait2	15.92[2.83471]	15.9404[2.88487]	15.8994[2.78288]`
 
+For example, looking at the entries for population 5 (5 in the first column), the average fitness based on Trait0 ("Fitness0") is 0.9526 for the population, with a standard deviation of 0.0484123. The next two entries on this line give the values for males and females respectively. If we look at the population 5 entry for this trait ("Trait0"), we see that the average allelic value for this trait is 15.249 with a standard deviation of 2.81123. 
 
 **Exporting to admixmap**
 You can use the program's option 2 to export a simulated dataset to admixmap. Make sure that php is installed and php.exe is in your $PATH. The program does not currently support subsampling so you will need to put -1 -1 -1 when prompted for sample size. 
