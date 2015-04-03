@@ -317,7 +317,7 @@ Based on this function, individuals with phenotypes closest to the population me
 The following is a list and definitions of available predefined variables in Admixem:
 
 
-Phenotype prefix	Meaning
+Phenotype prefix	Meaning  
 `My_`	 focal individual  
 `Courter_`	 phenotype of the male sampled for a potential mating event  
 `PopCourter_Avg_`	 population mean of a certain phenotype of all courters (males)  
@@ -340,7 +340,6 @@ Phenotype prefix	Meaning
 `PrevGenPrevPopChooser_Std_`	This value is the PopChooser_Std of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopChooser_Std_  
 `Dad_`	Father’s phenotype  
 `Mom_`	Mother’s phenotype  
-
 
 **NEW feature** - You can now refer to parents' phenotypes by using Phe_Mom_PhenotypeName or Phe_Dad_PhenotypeName. This feature now allows simulation of culturally (independent of genes) transmitted traits (memes).
 
@@ -370,10 +369,10 @@ This file has the following format:
 
 `425436	5	0	416878	416332	-1	ab`
 
-The first column species the haplotype number, the second column specifies the population ID, the third and fourth columns specify the maternal and paternal IDs. Each chromosome starts with -1 and all the genes are listed in order, with the alleles labeled as specified in the gene file, followed immediately with the real ancestry of that locus using population labels specified in the main configuration file. For example, Am means that this locus has the allele A and the ancestry m. Each individual has two lines, representing the homologous chromosome pairs. 
+The first column specifies the haplotype number, the second column specifies the population ID, the third and fourth columns specify the maternal and paternal IDs. Each chromosome starts with -1 and all the genes are listed in order, with the alleles labeled as specified in the gene file, followed immediately with the real ancestry of that locus using population labels specified in the main configuration file. For example, Am means that this locus has the allele A and the ancestry m. Each individual has two lines, representing the homologous chromosomes. 
 
 **Gen[Number of Generation]_markers.txt**
-This file has the same format as the gene output. The two alleles are represented by A and a respectively. Because this file records all markers in the genome, not just genes of interest like Gen[Numer of Generation]_genets.txt, this file can be very large. To suppress this output, set MarkerOutput to Off.
+This file has the same format as the gene output file. The two alleles are represented by A and a respectively based on how they were defined in the genes file. Because this file records all markers in the genome, not just genes of interest like Gen[Numer of Generation]_genes.txt, this file can be very large. To suppress this output, set MarkerOutput to Off in the configuration file.
 
 `cut -f 1-10 Gen50_markers.txt | tail`
 
@@ -398,30 +397,29 @@ This file has the same format as the gene output. The two alleles are represente
 `425436	5	0	416878	416332	-1	ab	ab	ab	ab`
 
 **Gen[Number of Generation]_phenotypes.txt**
-This file contains the same initial columns as the above two files and a header. Phenotypic values are listed for each individual. For example:
+This file contains the same initial columns as the above two files and a header. Phenotypic values and fitnessesare listed for each individual for each trait. For example:
 
-`cut -f 1-10 Gen50_phenotypes.txt | tail`
+`cut -f 1-8 Gen50_phenotypes.txt | tail`
 
-`425424	5	0	416205	416133	0.9	0.95	1.0	0.0	18.0`
+`425425	5	0	416921	416088	1.0	0.0	19.0`
 
-`425425	5	0	416921	416088	1.0	1.0	0.9	0.0	19.0`
+`425428	5	0	416167	416992	1.0	0.0	19.0`
 
-`425428	5	0	416167	416992	1.0	0.95	0.9	0.0	19.0`
+`425429	5	0	416421	416469	0.9	0.0	14.0`
 
-`425429	5	0	416421	416469	0.9	1.0	1.0	0.0	14.0`
+`425430	5	0	416421	416514	1.0	0.0	15.0`
 
-`425430	5	0	416421	416514	1.0	0.9	1.0	0.0	15.0`
+`425431	5	0	416695	416448	1.0	0.0	16.0`
 
-`425431	5	0	416695	416448	1.0	0.95	1.0	0.0	16.0`
+`425432	5	0	416431	416103	0.9	0.0	14.0`
 
-`425432	5	0	416431	416103	0.9	0.95	0.9	0.0	14.0`
+`425433	5	0	416574	416518	1.0	0.0	15.0`
 
-`425433	5	0	416574	416518	1.0	1.0	0.9	0.0	15.0`
+`425434	5	0	416486	416942	1.0	0.0	19.0`
 
-`425434	5	0	416486	416942	1.0	0.95	1.0	0.0	19.0`
+`425436	5	0	416878	416332	1.0	0.0	15.0`
 
-`425436	5	0	416878	416332	1.0	0.95	0.9	0.0	15.0`
-
+In this simulation, an epistatic interaction was specified between two genes, such that allelic values of 14 and 18 have a fitness of 0.9 and all other allelic values have a fitness of 1. This can be seen in the output of this simulation file. The fitness of the individual based on this phenotype is given in column 6, column 7 specifies sex, and column 8 specifies the allelic value. When more phenotypes are included in the simulation, their fitnesses and allelic values will also be included in this output file, in the order that the traits are specified in the phenotypes file.
 
 **Gen[Number of Generation]_phenostats.txt**
 This file contains the mean and standard deviations for each phenotype in each population. These are listed in the order of Pop, Males and Females. For example:
