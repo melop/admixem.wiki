@@ -448,6 +448,8 @@ This file contains the mean and standard deviations for each phenotype in each p
 
 For example, looking at the entries for population 5 (5 in the first column), the average fitness based on Trait0 ("Fitness0") is 0.9526 for the population, with a standard deviation of 0.0484123. The next two entries on this line give the values for males and females respectively. If we look at the population 5 entry for this trait ("Trait0"), we see that the average allelic value for this trait is 15.249 with a standard deviation of 2.81123. 
 
+**Gen[Number of Generation]_natselprobdump.txt**
+
 **Exporting to admixmap**
 You can use the program's option 2 to export a simulated dataset to admixmap. Make sure that php is installed and php.exe is in your $PATH. The program does not currently support subsampling so you will need to put -1 -1 -1 when prompted for sample size. 
 
