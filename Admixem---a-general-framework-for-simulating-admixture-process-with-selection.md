@@ -280,6 +280,30 @@ This will select the phenotype named "Swordlen" at an optimal value of 6 with th
 
 ### Specifying more complex selection and using population variables
 
+In addition to selection being specified as the result of genotypes at different loci, Admixem also supplies a series of individual and population-level variables during runtime that can be used to implement different types of selection, for example learned mate preference and frequency dependent selection. To use the predefined population variables, the variable prefix is used in combination with the trait name. For example, for a trait named Signal in the phenotypes file:
+
+`Dad_Signal` 
+
+refers to the Signal phenotype of the focal individual's father. Using this in the variable name, we can implement sexual selection on the Signal phenotype driven by imprinting. For example:
+
+Sexual selection file
+`Population	Gen	Selection`  
+`Parent1	-1	if(Courter_Signal == Dad_Signal, 1, 0.3)`  
+`Parent2	-1	if(Courter_Signal == Dad_Signal, 1, 0.3)`  
+`HybridZone	-1   if(Courter_Signal == Dad_Signal, 1, 0.3)`  
+
+In this scenario, if the sampled male's Signal phenotype, specified using the "Courter_" variable prefix, equals the female's father's Signal phenotype, specified using the "Dad_" variable prefix, that male has 100% mating probability. Otherwise the male has a 30% probability of mating success. 
+
+As above, more complex functions are possible using these variables. For example:
+
+Sexual selection file
+`Population	Gen	Selection`  
+`Parent1	-1	exp( - pow( Courter_Signal – Dad_Signal , 2)/(2 * pow(1.5,2)))`  
+`Parent2	-1	exp( - pow( Courter_Signal – Dad_Signal , 2)/(2 * pow(1.5,2)))`  
+`HybridZone	-1   exp( - pow( Courter_Signal – Dad_Signal , 2)/(2 * pow(1.5,2)))`  
+
+In this case, females evaluate the sampled male using a Gaussian function based on the similarity of the sampled male to their paternal phenotype. The "choosiness" (i.e. the slope of the Gaussian function) can be set to lower values (<1.5) to make the females in the population more choosy, or higher values (>1.5) to make the females in the population less choosy. 
+
 **NEW feature** - You can now refer to parents' phenotypes by using Phe_Mom_PhenotypeName or Phe_Dad_PhenotypeName. This feature now allows simulation of culturally (independent of genes) transmitted traits (memes).
 
 The following prefixes are supported by Admixem in the macro variables. 
