@@ -317,30 +317,29 @@ Based on this function, individuals with phenotypes closest to the population me
 The following is a list and definitions of available predefined variables in Admixem:
 
 
-
 Phenotype prefix	Meaning
-My_	 focal individual  
-Courter_	 phenotype of the male sampled for a potential mating event  
-PopCourter_Avg_	 population mean of a certain phenotype of all courters (males)  
-PopCourter_Std_	 population standard deviation of a certain phenotype of all courters (males)  
-PopChooser_Avg_	 population mean of a certain phenotype of all choosers (females)  
-PopChooser_Std_	 population standard deviation of a certain phenotype of all choosers (females)  
-Pop_Avg_	 population mean of a certain phenotype of all individuals  
-Pop_Std_	 population standard deviation of a certain phenotype of all individuals  
-PrevGenCurrPop_Avg_	Pop_Avg_ of the previous generation, for use in the current population  
-PrevGenCurrPop_Std_	Pop_Std_ of the previous generation, for use in the current population  
-PrevGenCurrPopCourter_Avg_	PopCourter_Avg_ of the previous generation, for use in the current population  
-PrevGenCurrPopCourter_Std_	PopCourter_Std_ of the previous generation, for use in the current population  
-PrevGenCurrPopChooser_Avg_	PopChooser_Avg_ of the previous generation, for use in the current population  
-PrevGenCurrPopChooser_Std_	PopChooser_Std_ of the previous generation, for use in the current population  
-PrevGenPrevPop_Avg_	If an individual is a migrant from another population, one may be interested in basing its phenotype or preferences on the population it migrated from. This value is the Pop_Avg_ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPop_Avg_  
-PrevGenPrevPop_Std_	This value is the Pop_Std_ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPop_Std  
-PrevGenPrevPopCourter_Avg_	This value is the PopCourter_Avg _ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopCourter_Avg_  
-PrevGenPrevPopCourter_Std_	This value is the PopCourter_Std _ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopCourter_Std_  
-PrevGenPrevPopChooser_Avg_	This value is the PopChooser_Avg _ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopChooser_Avg_  
-PrevGenPrevPopChooser_Std_	This value is the PopChooser_Std of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopChooser_Std_  
-Dad_	Father’s phenotype  
-Mom_	Mother’s phenotype  
+`My_`	 focal individual  
+`Courter_`	 phenotype of the male sampled for a potential mating event  
+`PopCourter_Avg_`	 population mean of a certain phenotype of all courters (males)  
+`PopCourter_Std_`	 population standard deviation of a certain phenotype of all courters (males)  
+`PopChooser_Avg_`	 population mean of a certain phenotype of all choosers (females)  
+`PopChooser_Std_`	 population standard deviation of a certain phenotype of all choosers (females)  
+`Pop_Avg_`	 population mean of a certain phenotype of all individuals  
+`Pop_Std_`	 population standard deviation of a certain phenotype of all individuals  
+`PrevGenCurrPop_Avg_`	Pop_Avg_ of the previous generation, for use in the current population  
+`PrevGenCurrPop_Std_`	Pop_Std_ of the previous generation, for use in the current population  
+`PrevGenCurrPopCourter_Avg_`	PopCourter_Avg_ of the previous generation, for use in the current population  
+`PrevGenCurrPopCourter_Std_`	PopCourter_Std_ of the previous generation, for use in the current population  
+`PrevGenCurrPopChooser_Avg_`	PopChooser_Avg_ of the previous generation, for use in the current population  
+`PrevGenCurrPopChooser_Std_`	PopChooser_Std_ of the previous generation, for use in the current population  
+`PrevGenPrevPop_Avg_`	If an individual is a migrant from another population, one may be interested in basing its phenotype or preferences on the population it migrated from. This value is the Pop_Avg_ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPop_Avg_  
+`PrevGenPrevPop_Std_`	This value is the Pop_Std_ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPop_Std  
+`PrevGenPrevPopCourter_Avg_`	This value is the PopCourter_Avg _ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopCourter_Avg_  
+`PrevGenPrevPopCourter_Std_`	This value is the PopCourter_Std _ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopCourter_Std_  
+`PrevGenPrevPopChooser_Avg_`	This value is the PopChooser_Avg _ of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopChooser_Avg_  
+`PrevGenPrevPopChooser_Std_`	This value is the PopChooser_Std of the previous generation in the original population of an individual. If the individual did not migrate, this takes the same value as PrevGenCurrPopChooser_Std_  
+`Dad_`	Father’s phenotype  
+`Mom_`	Mother’s phenotype  
 
 
 **NEW feature** - You can now refer to parents' phenotypes by using Phe_Mom_PhenotypeName or Phe_Dad_PhenotypeName. This feature now allows simulation of culturally (independent of genes) transmitted traits (memes).
