@@ -525,7 +525,9 @@ name - Same as SHORT format.
 
 ### Other options - simulating the mitochondria or Y-chromosome ###
 
-The marker file is generated automatically and has the following header:
+To simulate a mitochondrial marker (or non-recombinant Y chromosome), several changes are required to the marker file and recombination file. These files are generated automatically (see above). 
+
+The marker file has the following header:
 
 `HaploidChromosomeNum = 3`
 
@@ -539,7 +541,99 @@ The marker file is generated automatically and has the following header:
 
 `Pop2AvgAlleleFreqStdev = 0`
 
-In the marker file each chromosome has the following header:
+Below this header, specific entries are listed for each chromosome: 
+
 `:chr 1	len = 2.3e+07	centromere = 2.3e+07	paternaltransbias = 0.5`
 
-The last parameter "paternaltransbias" is optional and refers to the probability of transmitting the paternal chromosome into gametes. By default this is 0.5, meaning that paternal and maternal chromosomes are equally likely to be passed into gametes. When this is set to 0, only the maternal copy will be passed into gametes. This can simulate the mitochondrion (REMEMBER, disable recombination for this chromosome in the recombination file). When calculating phenotypes, only use the values of the A2 alleles if simulating mitochondrial markers. For example, chr1_100000_a2 refers to the allele inherited from the mother.
+The last parameter "paternaltransbias" refers to the probability of transmitting the paternal chromosome into gametes. By default this is 0.5, meaning that paternal and maternal chromosomes are equally likely to be passed into gametes. When this is set to 0, only the maternal copy will be passed into gametes. This can simulate the mitochondrion:
+
+`:chr 1 len = 2.3e+07 centromere = 2.3e+07 paternaltransbias = 0`
+
+To repress recombination in this chromosome, the recombination file should be changed so that recombination probabilities are 0:
+
+`:chr 1  `
+`:ExpectedMaleRecPerMeiosisArm1 = 0  `
+`:ExpectedMaleRecPerMeiosisArm2 = 0  `
+`:ExpectedFemaleRecPerMeiosisArm1 = 0  `
+`:ExpectedFemaleRecPerMeiosisArm2 = 0  `
+
+Finally, in the phenotypes file, you should add a _a2 suffix to the locus name, such as chr1_position_a2 refers to the maternal locus in the phenotype definitions. For example:
+
+Phenotypes file entry:
+`Phenotypes 	Formula`  
+`MitoTrait		chr1_98992_a2`  
+
+Use the _a1 suffix to refer to the paternal locus, for example when simulating a non-recombining Y chromosome.
+
+### Examples - simulating underdominance ###
+To simulate underdominant selection, as might be expected for a chromosomal inversion, we want to exert selection on any heterozygous genotype. To achieve this, we specify the location of the inversion in the genes file:
+ 
+Genes file entry:
+`name chrom position Allele1 Allele1val Allele2 Allele2val Mode Freqal1pop1 Freqal1pop2`  
+`chr1_10 1      10      A         1        a         2   Additive   1.00       0.00`  
+
+To implement selection only on heterozygotes, we use the allele values specified in the genes files. The value of a heterozygote (Aa) is the sum of each of the allele’s values (1+2). This value can be used to specify selection only on heterozygotes in the phenotypes file. In the following statement, selection (s) is set at 0.1 and fitness is defined as 1-s if the genotype is heterozygous (3) and 1 in all other scenarios.
+
+Phenotypes file entry:
+`Phenotypes Formula`  
+`Trait0	ch1_10`  
+`Fitness0	s=0.1, fIs=if(chr1_10==3,1-s,1)`  
+
+Finally, we use the fitness file entry to specify that total individual fitness is completely dependent on the genotype at the inversion.
+
+Natural selection file entry:
+`Population Gen  Selection`  
+`species1  -1    Fitness0`  
+`species2  -1   Fitness0`  
+`hybrid     -1      Fitness0`  
+
+### Examples - simulating epistasis ###
+To simulate a negative epistatic interaction, we need to specify an interaction between genotypes at two loci. To do this, we first need to define two genes in the genes file. In order to model selection on genotype combinations, we need to represent each possible genotype with a unique numerical value. We do this by giving each allele a unique value based on powers of 2 (2, 2^0, 2^1 etc.) in Allele1val and Allele2val entries:
+
+Genes file entry:
+`name chrom position Allele1 Allele1val Allele2 Allele2val Mode Freqal1pop1 Freqal1pop2`  
+`chr1_10 1      10      A         1        a         2   Additive   1.00       0.00`  
+`chr2_5  2      5       B         4        b         8   Additive   1.00       0.00`  
+ 
+To simulate a classic recessive Bateson-Dobzhansky-Muller incompatibility that acts on an interaction between the A allele and the b allele, we want to define selection on the genotype AAbb in the phenotypes file. Given the allele values we assigned in the genes file we can uniquely target the AAbb genotype combination with value 18 (1+1+8+8). 
+
+Phenotypes file entry:
+`Phenotypes Formula`  
+`Trait0	ch1_10+chr2_5`  
+`Fitness0	s=0.9, fIs=if((chr1_10+chr2_5)==18,1-s,1)`  
+
+As before, we specify the total fitness of the individual as dependent only on the genotype at the negative epistatic interaction.
+
+Natural selection file entry:
+`Population Gen  Selection`  
+`species1   -1    Fitness0`  
+`species2  -1   Fitness0`  
+`hyb     -1      Fitness0`  
+
+Another approach is to define the fitness function directly with a conditional statement in the natural selection file instead of the phenotypes file, for example:
+
+`Population Gen  Selection`  
+`species1   -1    Fitness0`  
+`species2  -1   Fitness0`  
+`hyb 	-1	s=0.9, fIs=if(Trait0==18,1-s,1)`  
+
+### Examples - simulating sex-limited traits ###
+
+It is straightforward to simulate traits that are only expressed in one sex (the special case of sex chromosome linkage, rather than sex limitation, is discussed below). First the sex-determining locus must be specified in the genes file. Note that in the following example, the sex-determining locus is chr2_10, and females take the value 0 while males are 1:
+
+Genes file entry:
+`name chrom position Allele1 Allele1val Allele2 Allele2val Mode Freqal1pop1 Freqal1pop2`  
+`chr1_10 1      10      A         0.5        a         2   Additive   1.00       0.00`  
+`chr2_10 2      10      S         1          s         0   Hemizygous 0.50       0.50`  
+
+Using these allele values, a trait only expressed in males can be specified in the phenotypes file as the product of chr2_10 and chr1_10 (note that there are many other possible approaches): 
+
+Phenotypes file entry:
+`Phenotypes 	Formula`  
+`MaleLimTrait	chr2_10 * chr1_10`  
+`Sex   		chr2_10`  
+
+In this definition, females will always have the trait value of 0. Males with the population 1 genotype will have a value of 1*(0.5+0.5)=1 using the definition in the phenotype file, males in population 2 will have a value of  1*(2+2)=4, and F1 hybrid males will have a value of 1*(2+0.5)=2.5. These unique trait values can be used to exert selection in the natural and sexual selection files.
+
+
+
