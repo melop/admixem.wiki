@@ -449,13 +449,28 @@ This file contains the mean and standard deviations for each phenotype in each p
 For example, looking at the entries for population 5 (5 in the first column), the average fitness based on Trait0 ("Fitness0") is 0.9526 for the population, with a standard deviation of 0.0484123. The next two entries on this line give the values for males and females respectively. If we look at the population 5 entry for this trait ("Trait0"), we see that the average allelic value for this trait is 15.249 with a standard deviation of 2.81123. 
 
 **Gen[Number of Generation]_natselprobdump.txt**
+This file contains information on each individuals overall fitness and whether that individual survived to reproduce.
+
+`tail Gen15_natselprobdump.txt`   
+`0	54562	50908	3	50306	3	0.750000	1`  
+`0	54563	50789	3	50560	3	0.562500	1`  
+`0	54564	49982	3	51198	3	0.750000	0`  
+`0	54565	50527	3	49909	3	0.765625	1`  
+`0	54566	50379	3	49989	3	0.375000	0`  
+`0	54567	49898	3	50810	3	0.586182	1`  
+`0	54568	50782	3	51203	3	0.750000	0`  	
+`0	54569	49955	3	49849	3	1	1`  
+`0	54570	50900	3	50968	3	0.574219	0`  	
+`0	54571	50320	3	50656	3	1	1`  
+
+Looking at the first entry printed from this file, we can see that this individual's id is 54562, its paternal id is 50908, the original population of the father is population 3, the maternal id is 50306, and the original population of the mother is population 3. The last two entries in each line contain total individual fitness (in this case 0.750000) and whether the individual survived (0 for no survival and 1 for survival).
 
 **Exporting to admixmap**
-You can use the program's option 2 to export a simulated dataset to admixmap. Make sure that php is installed and php.exe is in your $PATH. The program does not currently support subsampling so you will need to put -1 -1 -1 when prompted for sample size. 
+You can use the program's option 2 to export a simulated data set to admixmap. Make sure that php is installed and php.exe is in your $PATH. The program does not currently support subsampling so enter -1 -1 -1 when prompted for sample size. 
 
 ###Optional files - the samplegens file
 
-This file lets you specify additional generations to output. This is useful if you do not want to waste disk space on intermediate generations. This file can contains multiple lines, each with 1 or 2 columns. For example:
+This file lets you specify specific generations to output results for. This is useful if you do not want to waste disk space on intermediate generations. This tab-delimited file can contains multiple lines, each with 1 or 2 columns. For example:
 
 >21
 
@@ -469,9 +484,9 @@ This file will make the program sample generation 21, 23 and 45-49, in addition 
 
 This tab-delimited file gives the genomic positions and other information about the focal loci in your simulation for which you want to allow mutation.
  
-*IMPORTANT: the first three columns of this file need to exactly match the gene file. The genes also need to be listed the same order. Failure to do so will result in undefined behavior of the program. *
+*IMPORTANT: the first three columns of this file need to exactly match the gene file. The loci also need to be listed in order for the program to function correctly. *
 
-There is a long and short line format, for the SHORT format, these columns are needed:
+There is a long and short line format. For the SHORT format, the following columns are needed:
 
 **name** - should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the next two columns.
 
@@ -485,9 +500,9 @@ There is a long and short line format, for the SHORT format, these columns are n
 
 **Upper** - Upperbound of the genic value of an allele at this locus
 
-**Formula** - the new genic value of the allele will be evaluated by this formula. Use rand([upper]) function to generate a random number from 0~[upper], and then you can rescale this to the value you want. The variable CurrVal holds the current genic value. For example, CurrVal+(rand(200)/100-1)*3 will plus or minus a random number between [-3, 3] to the current genic value.
+**Formula** - the new allelic value of this locus will be determined by this formula. There are several approaches to implementing mutation with a formula. One useful approach is to use the rand([upper]) function to generate a random number from 0-[upper], and then rescale this to the desired value. The predefined variable CurrVal holds the current genic value. For example, `CurrVal+(rand(200)/100-1)*3` will add or subtract a random number between [-3, 3] to the current allelic value if a mutation occurs.
 
-For the LONG format, you can further specify what population and generation range you want the mutation to occur in:
+For the LONG format, you can further specify what population and generation range you want mutation to occur in:
 name - Same as SHORT format.
 
 **Chromosome** - Same as SHORT format.
