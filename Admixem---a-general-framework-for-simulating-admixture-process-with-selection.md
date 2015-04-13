@@ -129,7 +129,7 @@ Example configuration file:
 
 >migration_only_first_gen = no #Is gene flow only occurring at the beginning of the simulation? If no, the following parameters of gene flow will be used for later generations
 
->pop1_to_hybrid = 100 #Number of individuals from parent 1 to hybrid population 0 each generation (continuous migration). If you omit any pairs of populations, the program assume that migration between those populations is zero. It is also possible to specify migration rates instead of migration of a set number of individuals. This can be set with "UseBinomMigrationRate = yes" and then specifying rates for these values, for example pop1_to_hybrid = 0.02 
+>pop1_to_hybrid = 100 #Number of individuals from parent 1 to hybrid population 0 each generation (continuous migration). If you omit any pairs of populations, the program assume that migration between those populations is zero. It is also possible to specify migration rates instead of migration of a set number of individuals. This can be set with "UseBinomMigrateRate = yes" and then specifying rates for these values, for example pop1_to_hybrid = 0.02 
 
 >pop2_to_hybrid = 0
 
