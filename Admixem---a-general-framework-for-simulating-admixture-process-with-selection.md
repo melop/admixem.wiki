@@ -9,16 +9,15 @@ This program was developed in Visual C++ Express 10.0 mainly focused on Linux co
 
 # Compilation
 ##  Linux (Ubuntu, CentOS) and MacOS X
-To install on any of these systems, simply cd into the source directory and type make -f makefileOPENMP. If successful, the binary executable can be found in the ./bin folder. If the bin folder is missing, please mkdir bin prior to making. The serial version, which can be compiled with typing "make", is no longer extensively tested and should not be used in production. 
+Recommended - compilation with OpenMP support: cd into the source directory and type make -f makefileOPENMP to enable OpenMP support on a multicore machine. Note that output will no longer be exactly repeatable due to randomness in the execution (although the qualitative outcome of the simulation will remain the same). If you use an OpenMP version to run the simulation, we recommend keeping all raw output files. The OpenMP version is the recommended version for production.
+
+To install without OpenMP support on any of these systems, simply cd into the source directory and type make -f makefileOPENMP. If successful, the binary executable can be found in the ./bin folder. The serial version, which can be compiled with typing "make", is no longer extensively tested. 
 
 ##Win64
 To enable 64bit compilation, you have to first install WinSDK and go through several steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. If you are compiling under windows, turn off "expansion of inline function" in the compiler optimization option, otherwise the program will generate unusable results. Admixem has not been extensively tested on windows.
 
-# Installation:
-Copy Admixem.exe (on windows) or Admixem (on Linux), export_genotype.php and export_phenotype.php to the same folder. Add the folder to the $PATH environment variable.
-
-#OpenMP Support
-Use make -f makefileOPENMP to enable OpenMP support on a multicore machine. Note that output will no longer be exactly repeatable due to randomness in the execution (although the qualitative outcome of the simulation will remain the same). If you use an OpenMP version to run the simulation, we recommend keeping all raw output files. The OpenMP version is the recommended version for production.
+## Running the program:
+Link or copy Admixem.exe (on windows) or admixem (on Linux), export_genotype.php and export_phenotype.php to the folder where simulations will be performed. Add the folder to the $PATH environment variable.
 
 # Preparing to run the program
 
@@ -28,7 +27,7 @@ Admixem requires a configuration file and several additional files to specify th
 
 Execute Admixem.exe (Win) or admixsimulOPENMP (Linux):
 
-`./admixsimulOPENMP`
+`./admixem`
 
 The program will then query:
 `What do you want to do? 0 - Cancel, 1 - Generate markers, 2 - Export simulated results, 3 - Simulation:`
