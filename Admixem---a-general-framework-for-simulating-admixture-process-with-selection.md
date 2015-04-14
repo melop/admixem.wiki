@@ -166,13 +166,13 @@ The following entries columns are required in the genes file:
 
 **position** - position of gene on the chromosome, in bp
 
-**Dominant Allele** - Label of the "dominant" allele, only one character allowed (for e.g. A). 
+**Allele 1** - Label of allele 1, only one character allowed (for e.g. A). If you are implementing dominance under Mode (below), this allele is by default the dominant allele.
 
-**Dominant Allele Value** - the allele's "value" for calculating phenotypes (for e.g. 1), see more detailed descriptions below.
+**Allele1val** - the allele's "value" for calculating phenotypes (for e.g. 1), see more detailed descriptions below.
 
-**Recessive Allele**	- Label of the "recessive" allele, only one character allowed (for e.g. a).
+**Allele2**	- Label of allele 2, only one character allowed (for e.g. a). f you are simulating dominance under Mode (below), this allele is by default the dominant allele.
 
-**Recessive Allele Value**	- the allele's "value" for calculating phenotypes, see below  (for e.g. 2)
+**Allele2val**	- the allele's "value" for calculating phenotypes, see below  (for e.g. 2)
 
 **Mode	**- *Dominant* - the locus will take on the value of the dominant allele. *Additive* - the locus will take on the summation of the values of the alleles; this can allow for flexible implementation of dominance in the phenotypes file (see below). For example, this will result in the value of 2 for an AA genotype, the value of 3 for an Aa genotype, and the value of 4 for an aa genotype.  Each of these genotypes can then be given different fitnesses in the phenotypes file (see below). *Hemizygous* - the genome can never homozygous for the "dominant" allele.
 
