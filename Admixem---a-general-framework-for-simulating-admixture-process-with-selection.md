@@ -157,7 +157,7 @@ Note: this file should not contain all the markers in your simulation, only thos
 
 *IMPORTANT: sort this file in excel by Chromosome and then position! *
 
-The following entries columns are required in the genes file:
+The following columns are required in the genes file:
 
 **name	** - name of the locus, which should be in the format chr[ChromosomeNumber]_[Position in bp]. You can use the excel function CONCATENATE() to automatically create this field from the following two columns.
 
