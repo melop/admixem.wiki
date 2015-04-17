@@ -9,15 +9,15 @@ This program was developed in Visual C++ Express 10.0 mainly focused on Linux co
 
 # Compilation
 ##  Linux (Ubuntu, CentOS) and MacOS X
-Recommended - compilation with OpenMP support: cd into the source directory and type make -f makefileOPENMP to enable OpenMP support on a multicore machine. Note that output will no longer be exactly repeatable due to randomness in the execution (although the qualitative outcome of the simulation will remain the same). If you use an OpenMP version to run the simulation, we recommend keeping all raw output files. The OpenMP version is the recommended version for production.
+Recommended - compilation with OpenMP support: cd into the admixem source directory and type make -f makefile. Note that output will not be exactly repeatable due to randomness in the execution (although the qualitative outcome of the simulation will remain the same). If you use an OpenMP version to run the simulation, we recommend keeping all raw output files. The OpenMP version is the recommended version for production.
 
-To install without OpenMP support on any of these systems, simply cd into the source directory and type make -f makefileOPENMP. If successful, the binary executable can be found in the ./bin folder. The serial version, which can be compiled with typing "make", is no longer extensively tested. 
+To install without OpenMP support on any of these systems, simply cd into the admixem source directory and type make -f makefileSERIAL. If successful, the binary executable can be found in the ./bin folder. The serial version, which can be compiled with typing "make", is no longer extensively tested. 
 
 ##Win64
 To enable 64bit compilation, you have to first install WinSDK and go through several steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. If you are compiling under windows, turn off "expansion of inline function" in the compiler optimization option, otherwise the program will generate unusable results. Admixem has not been extensively tested on windows.
 
 ## Running the program:
-Link or copy Admixem.exe (on windows) or admixem (on Linux), export_genotype.php and export_phenotype.php to the folder where simulations will be performed. Add the folder to the $PATH environment variable.
+Link or copy Admixem.exe (on windows) or admixemp (on Linux), export_genotype.php and export_phenotype.php to the folder where simulations will be performed. Add the folder to the $PATH environment variable.
 
 # Preparing to run the program
 
@@ -27,42 +27,50 @@ Admixem requires a configuration file and several additional files to specify th
 
 Execute Admixem.exe (Win) or admixsimulOPENMP (Linux):
 
-`./admixem`
+`./admixemp`
 
 The program will then query:
 `What do you want to do? 0 - Cancel, 1 - Generate markers, 2 - Export simulated results, 3 - Simulation:`
 
 Choose option 1 - Generate markers. 
 
-The program will ask for the following information:
-* Random Seed (0,1). Record this number to repeat the marker generation process.
-*Chromosome configuration including length of the chromosome in base-pairs and position of the centromere. The position of the centromere can be set to an arbitrary value (within the size range of the chromosome) if you want to use a uniform recombination rate. 
-*The total number of markers as well as allele frequencies in the parental populations. To simulate completely ancestry informative markers, set the average frequency to 1 and standard deviation to 0 so that the markers are fixed in the two parental populations.
-*Output file name. 
+The program will ask:
 
-The program will then save the marker setup to the specified file.and then it will ask if you want to create recombination file:
+`Enter a random seed (0.0~1.0). Write down this number to repeat simulation:`
+
+Enter a number and record it.
+
+`Enter the number of chromosomes in the haploid genome (n): `
+
+Enter the number of chromosomes you want to simulate.
+
+`Enter the size of chromosome 1(enter a negative number to finish, enter 0 set it to the same number as the previous one):`
+
+Enter the length of the focal chromosome in basepairs. After you have entered the length for all chromosomes, the program will ask:
+
+`How many markers in total? (this will be distributed to all chromosomes weighted by their lengths):`
+
+Enter the total number of markers you want to simulate. Ancestry at these markers will be tracked in addition to the focal loci in each simulation.
+
+The program will ask you to specify the frequency and standard deviation of the frequency of these markers in the parental populations (you can override these frequencies in the configuration file, see below) and to provide an output file name.
+
+`For parental population 1, what is the average frequency of the more abundant allele [ 0.5~1.0 ]  
+For parental population 1, what is the standard deviation of the more abundant allele [ 0~0.5 ]  
+For parental population 2, what is the average frequency of the more abundant allele [ 0.5~1.0 ]  
+For parental population 2, what is the standard deviation of the frequency of the more abundant allele [ 0~0.5 ]  
+Output File name :   ` 
+
+The program will then save the marker setup to the specified file and then it will ask if you want to create recombination file:
 
 `Do you want to generate random recombination probabilities along these chromosomes? y - yes, n - no:`
 
 To generate the recombination file, answer yes. The program will then ask:
 
-`Total expected recombination events per meiosis.` 
+`Total expected recombination events in the whole genome per meiosis.` 
 
 If you want on average 1 recombination per arm, set this to 4n where n is the number of chromosomes. These events will be distributed over the genome depending on size of arms. 
 
-Next the program will ask about the distribution of recombination events: 
-
-`Distribution of recombination frequencies 1 - Uniform, 2 - Parabola`
-
-1 – Uniform: The recombination events are uniformly distributed along the chromosome regardless of the sites position relative to the centromere.
-
-** New RECOMMENDED option for uniform recombination rate: ** if you're using a uniform distribution, you only need to provide at least 1 pre-defined break point/chromosome in this setting, and ask Admixem to draw a random breakpoint on demand during run time, by setting the option `UseUniformRec	=	yes` in the main configuration file.
-
-2 – Parabola:  The recombination fraction increases as a function of the distance from the centromere. This will make recombination very unlikely near the centromere and extremely frequent close to the telomere. If you choose this option, provide the shape parameter for males and females.
-
-`How many sample points to put in total?:`
-
-Specify the number of candidate recombination points along the chromosome. If you plan to use a uniform recombination rate simple put 1 (this value will be ignored but is required). Otherwise set the number of candidate recombination points to a large number; we recommend 10 times the number of markers simulated. If you are interested in using a genetic map to limit recombination to hot-spots…
+If you are interested in using a genetic map to limit recombination to hot-spots, you can enter the locations of these hotspots in the recombination file following completion of the interactive interface and turn off uniform recombination in the configuration file (see below).
 
 Finally, the program will ask you to specify recombination rate differences between males and females:
 
