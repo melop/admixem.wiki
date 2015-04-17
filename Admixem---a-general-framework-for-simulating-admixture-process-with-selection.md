@@ -54,15 +54,15 @@ Enter the total number of markers you want to simulate. Ancestry at these marker
 
 The program will ask you to specify the frequency and standard deviation of the frequency of these markers in the parental populations (you can override these frequencies in the configuration file, see below) and to provide an output file name.
 
-`For parental population 1, what is the average frequency of the more abundant allele [ 0.5~1.0 ]    
+`For parental population 1, what is the average frequency of the more abundant allele [ 0.5~1.0 ]   ` 
 
-For parental population 1, what is the standard deviation of the more abundant allele [ 0~0.5 ]    
+`For parental population 1, what is the standard deviation of the more abundant allele [ 0~0.5 ]    `
 
-For parental population 2, what is the average frequency of the more abundant allele [ 0.5~1.0 ]    
+`For parental population 2, what is the average frequency of the more abundant allele [ 0.5~1.0 ]    `
 
-For parental population 2, what is the standard deviation of the frequency of the more abundant allele [ 0~0.5 ]  
+`For parental population 2, what is the standard deviation of the frequency of the more abundant allele [ 0~0.5 ]  `
  
-Output File name :    ` 
+`Output File name :    ` 
 
 The program will then save the marker setup to the specified file and then it will ask if you want to create recombination file:
 
