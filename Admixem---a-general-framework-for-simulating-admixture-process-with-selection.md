@@ -1,6 +1,8 @@
 # Admixem Manual
 
-by Rongfeng (Ray) Cui. http://swordtail.tamu.edu/en/cui.php
+by Rongfeng (Ray) Cui and Molly Schumer
+http://swordtail.tamu.edu/en/cui.php
+http://mollyschumer.com
 
 This program performs individual-based simulation of admixture between two populations. Since it also implements selection, mutation, migration, and population size changes, it can be used as a general purpose population simulator.
 
@@ -494,11 +496,11 @@ You can use admixem export a simulated data set to admixmap. Make sure that php 
 
 The program will prompt you to answer a series of questions:
 
-`Enter simulation configuration file name:  `
-`Which generation to sample? :  `
-` Export to folder :  `
-` How many markers to sample? max: 10000 :  `
-` Random Seed? 0-1 :  `
+`Enter simulation configuration file name:  `  
+`Which generation to sample? :  `  
+` Export to folder :  `  
+` How many markers to sample? max: 10000 :  `  
+` Random Seed? 0-1 :  `   
 
 The program will generate the specified results folder and output all files necessary for admixmap analysis there.
 
