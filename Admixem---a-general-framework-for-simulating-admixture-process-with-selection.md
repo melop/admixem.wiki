@@ -354,6 +354,15 @@ Phenotype prefix	Meaning
 
 **NEW feature** - You can now refer to parents' phenotypes by using Phe_Mom_PhenotypeName or Phe_Dad_PhenotypeName. This feature now allows simulation of culturally (independent of genes) transmitted traits (memes).
 
+### Running admixem simulations
+
+Once you have generated all the necessary files for simulation, make sure the configuration file, admixem link, phenotypes, genes, markers, recombination, sexual and natural selection files are all in the same directory. Then simply run:
+
+`./admixemp CONFIGURATION_FILE_NAME`   
+
+When the program is finished all results will be written to the folder name specified in the configuration file. If you run the same configuration file multiple times in the same directory, admixem will append the folder name (e.g. "_2") to avoid overwriting results.
+
+
 ### Output files
 **Gen[Number of Generation]_genes.txt**
 This file has the following format:
@@ -477,7 +486,23 @@ This file contains information on each individuals overall fitness and whether t
 Looking at the first entry printed from this file, we can see that this individual's id is 54562, its paternal id is 50908, the original population of the father is population 3, the maternal id is 50306, and the original population of the mother is population 3. The last two entries in each line contain total individual fitness (in this case 0.750000) and whether the individual survived (0 for no survival and 1 for survival).
 
 **Exporting to admixmap**
-You can use the program's option 2 to export a simulated data set to admixmap. Make sure that php is installed and php.exe is in your $PATH. The program does not currently support subsampling so enter -1 -1 -1 when prompted for sample size. 
+You can use admixem export a simulated data set to admixmap. Make sure that php is installed, you have linked to the export php scripts (under scripts in the source directory) and that php.exe is in your $PATH. Simply run admixem from the folder in which the simulation was performed and select option 2:
+
+`./admixemp`
+
+`What do you want to do? 0 - Cancel,  1 - Generate markers, 2 - Export simulated results, 3 - Simulation:`
+
+The program will prompt you to answer a series of questions:
+
+`Enter simulation configuration file name:  `
+`Which generation to sample? :  `
+` Export to folder :  `
+` How many markers to sample? max: 10000 :  `
+` Random Seed? 0-1 :  `
+
+The program will generate the specified results folder and output all files necessary for admixmap analysis there.
+
+**Note** for export to work, make sure you ran the initial simulation with the option MarkerOutput = On 
 
 ###Optional files - the samplegens file
 
