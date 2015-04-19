@@ -209,7 +209,7 @@ Note that sex needs to be specified in the genes file. The sex ratio in the conf
 
 `chr10_3000000 10 3000000 A       1       a          0   Hemizygous 0.5        0.5`
 
-The "dominant allele" of this sex-determining locus has the frequency of 0.5 in both parental populations and takes on the value 1. The "Sex" phenotype will evaluate to 1 when the sex determining locus has a "dominant allele". If "Sex" evaluates to non-zeros, the individual will be treated as male, otherwise female. Note that you should specify the "Mode" of the sex-determining locus as Hemizygous, so that only Aa or aa genotypes are created during initialization of parental pops. This program does not currently allow environmental sex-determination.
+The "dominant allele" of this sex-determining locus has the frequency of 0.5 in both parental populations and takes on the value 1. The "Sex" phenotype will evaluate to 1 when the sex determining locus has a "dominant allele". If "Sex" evaluates to non-zeros, the individual will be treated as male, otherwise female. Note that you should specify the "Mode" of the sex-determining locus as Hemizygous, so that only Aa or aa genotypes are created during initialization of parental pops. Environmental sex-determination is also possible by using a rand() function within the Phenotype file when specifying the "Sex" phenotype, i.e. sex-determination need not be genetic.
 
 ### Phenotype file
 The phenotype file allows you to specify the relationship between genotype and phenotype. This can range from a phenotype controlled by a single locus to phenotypes controlled by genotypes at many loci and environmental variables. The phenotypes formulas can also incorporate complex mathematical rules (see below). 
