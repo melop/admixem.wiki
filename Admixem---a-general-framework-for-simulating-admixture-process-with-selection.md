@@ -11,7 +11,7 @@ This program was developed in Visual C++ Express 10.0 mainly focused on Linux co
 
 # Compilation
 ##  Linux (Ubuntu, CentOS) and MacOS X
-Recommended - compilation with OpenMP support: cd into the admixem source directory and type make -f makefile. Note that output will not be exactly repeatable due to randomness in the execution (although the qualitative outcome of the simulation will remain the same). If you use an OpenMP version to run the simulation, we recommend keeping all raw output files. The OpenMP version is the recommended version for production.
+Recommended - compilation with OpenMP support: cd into the admixem source directory and type make -f makefile (or simply "make"). Note that output will not be exactly repeatable due to randomness in the execution (although the qualitative outcome of the simulation will remain the same). If you use an OpenMP version to run the simulation, we recommend keeping all raw output files. The OpenMP version is the recommended version for production.
 
 To install without OpenMP support on any of these systems, simply cd into the admixem source directory and type make -f makefileSERIAL. If successful, the binary executable can be found in the ./bin folder. The serial version, which can be compiled with typing "make", is no longer extensively tested. 
 
@@ -19,7 +19,7 @@ To install without OpenMP support on any of these systems, simply cd into the ad
 To enable 64bit compilation, you have to first install WinSDK and go through several steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. If you are compiling under windows, turn off "expansion of inline function" in the compiler optimization option, otherwise the program will generate unusable results. Admixem has not been extensively tested on windows.
 
 ## Running the program:
-Link or copy Admixem.exe (on windows) or admixemp (on Linux), export_genotype.php and export_phenotype.php to the folder where simulations will be performed. Add the folder to the $PATH environment variable.
+Link or copy x64/Release/admixsimul.exe (on windows) or admixemp (on Linux), export_genotype.php and export_phenotype.php to the folder where simulations will be performed. Alternatively, add the x64/Release/ (on Windows) or ./bin (on Linux) folder to the system's $PATH environment variable so that you can access Admixem from any where in your system. On Linux, you can usually set $PATH by editing the ~/.bashrc. 
 
 # Preparing to run the program
 
@@ -27,7 +27,7 @@ Admixem requires a configuration file and several additional files to specify th
 
 ## Generating marker and recombination files:
 
-Execute Admixem.exe (Win) or admixsimulOPENMP (Linux):
+Execute admixsimul.exe (Win) or admixemp (Linux):
 
 `./admixemp`
 
@@ -74,9 +74,9 @@ To generate the recombination file, answer yes. The program will then ask:
 
 `Total expected recombination events in the whole genome per meiosis.` 
 
-If you want on average 1 recombination per arm, set this to 4n where n is the number of chromosomes. These events will be distributed over the genome depending on size of arms. 
+If you want on average 1 recombination per arm (or 2 recombinations per chromosome), set this to 4n where n is the number of chromosomes. These events will be distributed over the genome depending on size of arms. 
 
-If you are interested in using a genetic map to limit recombination to hot-spots, you can enter the locations of these hotspots in the recombination file following completion of the interactive interface and turn off uniform recombination in the configuration file (see below).
+If you are interested in using a genetic map to limit recombination to hot-spots, you can manually enter the locations of these hotspots in the recombination file following completion of the interactive interface and turn off uniform recombination in the configuration file (see below).
 
 Finally, the program will ask you to specify recombination rate differences between males and females:
 
@@ -85,6 +85,8 @@ Finally, the program will ask you to specify recombination rate differences betw
 ## Setting up the configuration file:
 
 The configuration file is a tab-delimited text file with variable names followed by a tab, then by "=", then by another tab, then the value. Comments starts with "#". **We recommend using the provided configuration file as a template.** Variable names are case-sensitive.
+
+The resulting recombination description file is easy to edit using a regular text editor. 
 
 Example configuration file:
 
@@ -672,6 +674,5 @@ Phenotypes file entry:
 `Sex   		chr2_10`  
 
 In this definition, females will always have the trait value of 0. Males with the population 1 genotype will have a value of 1*(0.5+0.5)=1 using the definition in the phenotype file, males in population 2 will have a value of  1*(2+2)=4, and F1 hybrid males will have a value of 1*(2+0.5)=2.5. These unique trait values can be used to exert selection in the natural and sexual selection files.
-
 
 
