@@ -371,32 +371,32 @@ When the program is finished all results will be written to the folder name spec
 **Gen[Number of Generation]_genes.txt**
 This file has the following format:
 
-`cut -f 1-7 Gen50_genes.txt | tail`
+`cut -f 1-8 Gen50_genes.txt | tail`
 
-`425431	5	0	416695	416448	-1	ab`
+`425431	5	0	416695	416448	-1	ab     0.00000
 
-`425431	5	0	416695	416448	-1	ab`
+`425431	5	0	416695	416448	-1	ab`    0.00000
 
-`425432	5	0	416431	416103	-1	Am`
+`425432	5	0	416431	416103	-1	Am`    1.00000
 
-`425432	5	0	416431	416103	-1	Am`
+`425432	5	0	416431	416103	-1	Am`    1.00000
 
-`425433	5	0	416574	416518	-1	ab`
+`425433	5	0	416574	416518	-1	ab`    0.00000
 
-`425433	5	0	416574	416518	-1	Am`
+`425433	5	0	416574	416518	-1	Am`    1.00000`
 
-`425434	5	0	416486	416942	-1	ab`
+`425434	5	0	416486	416942	-1	ab`    0.00000`
 
-`425434	5	0	416486	416942	-1	Am`
+`425434	5	0	416486	416942	-1	Am`    1.00000`
 
-`425436	5	0	416878	416332	-1	Am`
+`425436	5	0	416878	416332	-1	Am`    1.00000`
 
-`425436	5	0	416878	416332	-1	ab`
+`425436	5	0	416878	416332	-1	ab`    0.00000`
 
-The first column specifies the haplotype number, the second column specifies the population ID, the third and fourth columns specify the maternal and paternal IDs. Each chromosome starts with -1 and all the genes are listed in order, with the alleles labeled as specified in the gene file, followed immediately with the real ancestry of that locus using population labels specified in the main configuration file. For example, Am means that this locus has the allele A and the ancestry m. Each individual has two lines, representing the homologous chromosomes. 
+The first column specifies the individual's unique ID, the second column specifies the population ID, the third and fourth columns specify the maternal and paternal IDs. Each chromosome starts with -1 and all the genes are listed in order, with the alleles labeled as specified in the gene file, followed immediately with the real ancestry of that locus using population labels specified in the main configuration file. For example, Am means that this locus has the allele A and the ancestry m. Each individual has two lines, representing the homologous chromosomes. Following the allele label and the ancestry label, the allelic value is given as a float-point number. This number would be identical with the allelic value specified in the genes file, except in the case where there has been mutation that changes the allelic value. The first line is the paternal copy and the second line is the maternal copy.
 
 **Gen[Number of Generation]_markers.txt**
-This file has the same format as the gene output file. The two alleles are represented by A and a respectively based on how they were defined in the genes file. Because this file records all markers in the genome, not just genes of interest like Gen[Numer of Generation]_genes.txt, this file can be very large. To suppress this output, set MarkerOutput to Off in the configuration file.
+This file has similar format as the gene output file, except that no allelic values are given after each allele label and ancestry label (because no mutation is currently implemented for neutral markers). The two alleles are represented by A and a respectively based on how they were defined in the genes file. Because this file records all markers in the genome, not just genes of interest like Gen[Numer of Generation]_genes.txt, this file can be very large. To suppress this output, set MarkerOutput to Off in the configuration file.
 
 `cut -f 1-10 Gen50_markers.txt | tail`
 
@@ -490,7 +490,7 @@ This file contains information on each individuals overall fitness and whether t
 Looking at the first entry printed from this file, we can see that this individual's id is 54562, its paternal id is 50908, the original population of the father is population 3, the maternal id is 50306, and the original population of the mother is population 3. The last two entries in each line contain total individual fitness (in this case 0.750000) and whether the individual survived (0 for no survival and 1 for survival).
 
 **Exporting to admixmap**
-You can use admixem export a simulated data set to admixmap. Make sure that php is installed, you have linked to the export php scripts (under scripts in the source directory) and that php.exe is in your $PATH. Simply run admixem from the folder in which the simulation was performed and select option 2:
+You can use admixem export a simulated data set to admixmap. Make sure that php is installed, you have added the export php scripts (under scripts/ and also the bin/ folders in the source directory) in $PATH, and that php.exe is in your $PATH. Simply run admixem from the folder in which the simulation was performed and select option 2:
 
 `./admixemp`
 
@@ -500,13 +500,14 @@ The program will prompt you to answer a series of questions:
 
 `Enter simulation configuration file name:  `  
 `Which generation to sample? :  `  
+`Which replicate to sample? :  `  
 ` Export to folder :  `  
 ` How many markers to sample? max: 10000 :  `  
 ` Random Seed? 0-1 :  `   
 
 The program will generate the specified results folder and output all files necessary for admixmap analysis there.
 
-**Note** for export to work, make sure you ran the initial simulation with the option MarkerOutput = On 
+**Note** for export to work, make sure you ran the initial simulation with the option MarkerOutput = On, and also make sure that at the time of sampling, both parental populations must contain surviving individuals. 
 
 ###Optional files - the samplegens file
 
@@ -617,7 +618,7 @@ To implement selection only on heterozygotes, we use the allele values specified
 Phenotypes file entry:
 `Phenotypes Formula`  
 `Trait0	ch1_10`  
-`Fitness0	s=0.1, fIs=if(chr1_10==3,1-s,1)`  
+`Fitness0	s=0.1, if(chr1_10==3,1-s,1)`  
 
 Finally, we use the fitness file entry to specify that total individual fitness is completely dependent on the genotype at the inversion.
 
@@ -640,7 +641,7 @@ To simulate a classic recessive Bateson-Dobzhansky-Muller incompatibility that a
 Phenotypes file entry:
 `Phenotypes Formula`  
 `Trait0	ch1_10+chr2_5`  
-`Fitness0	s=0.9, fIs=if((chr1_10+chr2_5)==18,1-s,1)`  
+`Fitness0	s=0.9, if((chr1_10+chr2_5)==18,1-s,1)`  
 
 As before, we specify the total fitness of the individual as dependent only on the genotype at the negative epistatic interaction.
 
@@ -655,7 +656,7 @@ Another approach is to define the fitness function directly with a conditional s
 `Population Gen  Selection`  
 `species1   -1    Fitness0`  
 `species2  -1   Fitness0`  
-`hyb 	-1	s=0.9, fIs=if(Trait0==18,1-s,1)`  
+`hyb 	-1	s=0.9, if(Trait0==18,1-s,1)`  
 
 ### Examples - simulating sex-limited traits ###
 
@@ -674,5 +675,4 @@ Phenotypes file entry:
 `Sex   		chr2_10`  
 
 In this definition, females will always have the trait value of 0. Males with the population 1 genotype will have a value of 1*(0.5+0.5)=1 using the definition in the phenotype file, males in population 2 will have a value of  1*(2+2)=4, and F1 hybrid males will have a value of 1*(2+0.5)=2.5. These unique trait values can be used to exert selection in the natural and sexual selection files.
-
 
