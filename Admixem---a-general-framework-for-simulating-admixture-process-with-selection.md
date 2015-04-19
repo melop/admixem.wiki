@@ -13,7 +13,7 @@ This program was developed in Visual C++ Express 10.0 mainly focused on Linux co
 ##  Linux (Ubuntu, CentOS) and MacOS X
 Recommended - compilation with OpenMP support: cd into the admixem source directory and type make -f makefile (or simply "make"). Note that output will not be exactly repeatable due to randomness in the execution (although the qualitative outcome of the simulation will remain the same). If you use an OpenMP version to run the simulation, we recommend keeping all raw output files. The OpenMP version is the recommended version for production.
 
-To install without OpenMP support on any of these systems, simply cd into the admixem source directory and type make -f makefileSERIAL. If successful, the binary executable can be found in the ./bin folder. The serial version, which can be compiled with typing "make", is no longer extensively tested. 
+To install without OpenMP support on any of these systems, simply cd into the admixem source directory and type make -f makefileSERIAL. If successful, the binary executable can be found in the ./bin folder. The serial version is no longer extensively tested. 
 
 ##Win64
 To enable 64bit compilation, you have to first install WinSDK and go through several steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. If you are compiling under windows, turn off "expansion of inline function" in the compiler optimization option, otherwise the program will generate unusable results. Admixem has not been extensively tested on windows.
@@ -507,7 +507,7 @@ The program will prompt you to answer a series of questions:
 
 The program will generate the specified results folder and output all files necessary for admixmap analysis there.
 
-**Note** for export to work, make sure you ran the initial simulation with the option MarkerOutput = On, and also make sure that at the time of sampling, both parental populations must contain surviving individuals. 
+**Note** for export to work, make sure you ran the initial simulation with the option MarkerOutput = On, and that there are individuals in the parental populations in the generation you wish to sample.
 
 ###Optional files - the samplegens file
 
