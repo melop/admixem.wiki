@@ -521,6 +521,10 @@ This file lets you specify specific generations to output results for. This is u
 
 This file will make the program sample generation 21, 23 and 45-49, in addition to generations specified by the samplefreq parameter. Note that generations 0, 1 and 2 are always output. 
 
+##Disable output for first 3 generations
+
+By default, admixem always write initial generations 0-2. If you do not need this, you can turn them off to save time by using the `DisableOutputForFirst3Gens = yes` option.
+
 ##Optional files - the gene mutations file:
 
 This tab-delimited file gives the genomic positions and other information about the focal loci in your simulation for which you want to allow mutation.
@@ -675,4 +679,3 @@ Phenotypes file entry:
 `Sex   		chr2_10`  
 
 In this definition, females will always have the trait value of 0. Males with the population 1 genotype will have a value of 1*(0.5+0.5)=1 using the definition in the phenotype file, males in population 2 will have a value of  1*(2+2)=4, and F1 hybrid males will have a value of 1*(2+0.5)=2.5. These unique trait values can be used to exert selection in the natural and sexual selection files.
-
