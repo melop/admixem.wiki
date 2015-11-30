@@ -6,6 +6,11 @@ http://mollyschumer.com
 
 This program performs individual-based simulation of admixture between two populations. Since it also implements selection, mutation, migration, and population size changes, it can be used as a general purpose population simulator.
 
+If you use Admix'em in your publication, you can use the following citation:
+
+**Citation:**
+Cui R., Schumer M., Rosenthal G. 2015. Admix’em: A flexible framework for forward-time simulations of hybrid populations with selection and mate choice. _Bioinformatics_. doi: 10.1093/bioinformatics/btv700.
+
 # System requirements
 This program was developed in Visual C++ Express 10.0 mainly focused on Linux compatibility. The source code can be compiled in Win32, Win64 or Linux64 (tested on CentOS and Ubuntu) platforms. To export results to admixmap, installation of the latest version of Php 5 is required. Though the program can be compiled on a 32 bit platform, 2GB of RAM is not sufficient to simulate a realistic number of individuals and marker loci.
 
