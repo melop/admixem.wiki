@@ -79,9 +79,11 @@ To generate the recombination file, answer yes. The program will then ask:
 
 `Total expected recombination events in the whole genome per meiosis.` 
 
-If you want on average 1 recombination per arm (or 2 recombinations per chromosome), set this to 4n where n is the number of chromosomes. These events will be distributed over the genome depending on size of arms. 
+If you want 2 recombinations per chromosome, set this to 4n where n is the number of chromosomes. These events will be distributed over the genome depending on size of chromosomes. 
 
 If you are interested in using a genetic map to limit recombination to hot-spots, you can manually enter the locations of these hotspots in the recombination file following completion of the interactive interface and turn off uniform recombination in the configuration file (see below).
+
+>In the generated marker.txt file, the parameter "centromere" should always be set to the length of the chromosome. This parameter is a relic from an ancient version of Admix'em and will interfere with results if not set this way.
 
 Finally, the program will ask you to specify recombination rate differences between males and females:
 
