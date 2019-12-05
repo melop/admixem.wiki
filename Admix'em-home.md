@@ -11,3 +11,5 @@ For instance, if users want to produce only F1 individuals in the hybrid populat
 Admix'em is driven by a set of configuration files, please read the [documentation](../Admixem---a-general-framework-for-simulating-admixture-process-with-selection).
 
 An [FAQ](../Frequently-asked-questions) is updated to reflect questions mostly asked by users. Some of these turned out to be bugs that were fixed in the latest release. So make sure you download the latest code and make it on your system.
+
+For questions, please contact Rongfeng Cui rcui (at) age.mpg.de
