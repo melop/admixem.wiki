@@ -1,7 +1,7 @@
 # Admixem Manual
 
 by Rongfeng (Ray) Cui and Molly Schumer
-http://swordtail.tamu.edu/en/cui.php
+http://raycui.com
 http://mollyschumer.com
 
 This program performs individual-based simulation of admixture between two populations. Since it also implements selection, mutation, migration, and population size changes, it can be used as a general purpose population simulator.
@@ -12,7 +12,7 @@ If you use Admix'em in your publication, you can use the following citation:
 Cui R., Schumer M., Rosenthal G. 2015. Admix’em: A flexible framework for forward-time simulations of hybrid populations with selection and mate choice. _Bioinformatics_. doi: 10.1093/bioinformatics/btv700.
 
 # System requirements
-This program was developed in Visual C++ Express 10.0 mainly focused on Linux compatibility. The source code can be compiled in Win32, Win64 or Linux64 (tested on CentOS and Ubuntu) platforms. To export results to admixmap, installation of the latest version of Php 5 is required. Though the program can be compiled on a 32 bit platform, 2GB of RAM is not sufficient to simulate a realistic number of individuals and marker loci.
+This program was developed in Visual C++ Express 10.0 mainly focused on Linux compatibility. The source code can be compiled in Win32, Win64 or Linux64 (tested on CentOS and Ubuntu) platforms, with or without OpenMP support. To export results to admixmap, installation of the latest version of Php 5 is required. Though the program can be compiled on a 32 bit platform, 4GB of RAM may not be sufficient to simulate a realistic number of individuals and marker loci.
 
 # Compilation
 ##  Linux (Ubuntu, CentOS) and MacOS X
@@ -20,8 +20,11 @@ Recommended - compilation with OpenMP support: cd into the admixem source direct
 
 To install without OpenMP support on any of these systems, simply cd into the admixem source directory and type make -f makefileSERIAL. If successful, the binary executable can be found in the ./bin folder. The serial version is no longer extensively tested. 
 
-##Win64
-To enable 64bit compilation, you have to first install WinSDK and go through several steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. If you are compiling under windows, turn off "expansion of inline function" in the compiler optimization option, otherwise the program will generate unusable results. Admixem has not been extensively tested on windows.
+##  Win64
+To enable 64bit compilation, you have to first install WinSDK and go through several steps. See http://social.msdn.microsoft.com/Forums/en/Vsexpressvc/thread/4ce313a3-cb5f-43fc-bbb9-50233f8ed11b for more information. If you are compiling under windows, turn off "expansion of inline function" in the compiler optimization option, otherwise the program will generate unusable results. Admixem has not been extensively tested on windows. 
+
+##  Windows 10
+**New** If you are using Windows 10, install the [Windows subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), and [install buildessential tools as in Ubuntu](https://code.visualstudio.com/docs/cpp/config-wsl). You should then be able to compile Admix'em following the same protocol as in Linux with gcc.
 
 ## Running the program:
 Link or copy x64/Release/admixsimul.exe (on windows) or admixemp (on Linux), export_genotype.php and export_phenotype.php to the folder where simulations will be performed. Alternatively, add the x64/Release/ (on Windows) or ./bin (on Linux) folder to the system's $PATH environment variable so that you can access Admixem from any where in your system. On Linux, you can usually set $PATH by editing the ~/.bashrc. 
